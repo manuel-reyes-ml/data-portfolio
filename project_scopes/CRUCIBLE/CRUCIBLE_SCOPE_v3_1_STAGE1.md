@@ -6,7 +6,7 @@
 ## AI-Assisted backtest → paper → live, where strategies earn their way to real capital
 
 **Document Version:** 3.1 (🎯 **STAGE-1 REFOCUS** — repositioned as the Stage-1 build sheet; Phase 1 (backtest engine + integrity spine) is the S1 deliverable. S2 lakehouse and S3 paper→live agent architecture move to the Full-Production companion. Prior v3.0 note follows.) — v3.0 note: (🎯 **v10.0 REALIGNMENT** — restored **lead Flagship**; 3-stage arc (S1 backtest/integrity → S2 market-data lakehouse + signalcore-as-library → S3 paper→live agent w/ HITL + kill-switch). Destination Applied AI Engineer → FDE. "First project" framing retired; intraday-vs-swing identity flagged for roadmap reconciliation. Prior v2.6 note archived below.)
-**Last Updated:** August 10, 2026 · 🆕 October 1, 2026 (roadmap v10.0 **CORRECTION 45** propagation — `SAR-on-stop` backlog hypothesis §4.1 + order-intent pointers; additive, same version) · 🆕 follow-up: Rule 201 exclusion sourced from `signalcore.shortsale`; boundary-spec references made explicit (`_v1_5`) · 🆕 October 2, 2026 (AFC review cross-project fixes X-01, X-02 — harness tree nesting; Wikipedia knowledge time)
+**Last Updated:** August 10, 2026 · 🆕 October 1, 2026 (roadmap v10.0 **CORRECTION 45** propagation — `SAR-on-stop` backlog hypothesis §4.1 + order-intent pointers; additive, same version) · 🆕 follow-up: Rule 201 exclusion sourced from `signalcore.shortsale`; boundary-spec references made explicit (`_v1_5`) · 🆕 October 2, 2026 (AFC review cross-project fixes X-01, X-02 — harness tree nesting; Wikipedia knowledge time) · 🆕 October 13, 2026 (roadmap v10.0 **CORRECTION 63** — free-tier data-source verification: §5 table rows, §5.1–§5.3 notes, new §5.4, deliverables #2/#4/#5, tech stack, skills row; locked decision #9 ($0 Phase 1) unchanged; additive, same version)
 **Status:** ✅ APPROVED
 **Author:** Manuel Reyes
 **Codename:** **Crucible** — the vessel where raw material is subjected to extreme heat until only what's pure survives. Every strategy must survive the crucible of backtest → paper → live before it touches real money.
@@ -269,35 +269,47 @@ v2.0 extends the Protocol so it can express **cross-sectional** strategies (rank
 from typing import Protocol, runtime_checkable
 from crucible.types import Bar, Signal, StrategyContext, ParamSpace
 
+
 @runtime_checkable
 class Strategy(Protocol):
     """A strategy emits deterministic signals from data available at `ctx.t`."""
+
     name: str
-    timeframe: str               # "1d" | "1w" | "1m"  — drives data + fill model
-    holding_model: str           # "multiday_hold" (swing) | "intraday_flat"
+    timeframe: str  # "1d" | "1w" | "1m"  — drives data + fill model
+    holding_model: str  # "multiday_hold" (swing) | "intraday_flat"
+
     def param_space(self) -> ParamSpace: ...
     def universe_filter(self, ctx: StrategyContext) -> set[str] | None:
         """Top-down funnel Stages 1-2 (regime + sector rank + stock RS).
         Return None to consider the full universe (intraday plugins do this)."""
         ...
+
     def on_bar(self, bar: Bar, ctx: StrategyContext) -> Signal | None: ...
+
     # No look-ahead: ctx (incl. ctx.cross_section) exposes only data through ctx.t.
+
 
 # ctx.cross_section: universe-wide, point-in-time rankings as of ctx.t
 #   .sector_rank(symbol) -> int (1..11, PIT GICS-mapped)
 #   .sector_rs_rising(symbol) -> bool
 #   .rs_percentile(symbol) -> float (vs SPY, 0..100)
 
+
 # src/crucible/strategies/swa_v3.py
 @register
 class SWA_v3_TrendPullback(_BaseStrategy):
-    name = "swa_v3"; timeframe = "1d"; holding_model = "multiday_hold"
+    name = "swa_v3"
+    timeframe = "1d"
+    holding_model = "multiday_hold"
     # universe_filter: regime + top-third sector + RS>=70 ; on_bar: pullback reclaim / base breakout
+
 
 # src/crucible/strategies/swb.py
 @register
 class SWB_TrendContinuation(_BaseStrategy):
-    name = "swb"; timeframe = "1d"; holding_model = "multiday_hold"
+    name = "swb"
+    timeframe = "1d"
+    holding_model = "multiday_hold"
     # Second strategy — proves the abstraction: shared cross-sectional spine, VCP pivot-breakout entry
 ```
 
@@ -367,13 +379,13 @@ Phase 1 runs entirely on **free-tier APIs + self-built pipelines — $0 subscrip
 
 | Data need | Source (confirmed) | Cost | Build / Buy | Point-in-time handling |
 |---|---|---|---|---|
-| Daily OHLCV — stocks, **SPY**, 11 SPDR sector ETFs | Stooq bulk CSV (backfill) + Alpha Vantage `TIME_SERIES_DAILY_ADJUSTED` / Finnhub (top-ups) | Free | Buy (free API) | Adjusted; store as-of; **survivorship caveat below** |
+| Daily OHLCV — stocks, **SPY**, 11 SPDR sector ETFs | 🆕 **Chosen at the data spike (§5.4, CORRECTION 63)** from: Stooq bulk CSV (backfill, if retrievals work) · Tiingo Starter (free) · Alpaca Basic (free, history from 2016). Alpha Vantage free = `TIME_SERIES_DAILY` *compact* (latest 100 bars) top-up only; `TIME_SERIES_DAILY_ADJUSTED` and full history are premium. Finnhub `/stock/candle` is not on the free plan | Free | Buy (free API) | Adjusted; store as-of; **survivorship caveat below**; 🆕 if a source is unadjusted, apply split/dividend factors in our own layer and keep the raw bar |
 | Weekly bars | Resampled from daily | Free | Build | Derived |
-| Forward earnings calendar (live gate) | Finnhub `/calendar/earnings` | Free | Buy (free) | Naturally PIT (announcement dates) |
-| Historical earnings dates (backtest) | Alpha Vantage `EARNINGS` (`reportedDate`) | Free | Buy (free) | Naturally PIT; cache once |
+| Forward earnings calendar (live gate) | Finnhub `/calendar/earnings` — 🆕 free-plan access **verify at spike** (§5.4) | Free (to verify) | Buy (free) | Naturally PIT (announcement dates) |
+| Historical earnings dates (backtest) | Alpha Vantage `EARNINGS` (`reportedDate`) — 🆕 free-plan access **verify at spike**; free limit is 25 requests/day, so cache once over several days (§5.4) | Free (to verify) | Buy (free) | Naturally PIT; cache once |
 | Earnings cross-check | SEC EDGAR 8-K (Item 2.02) | Free | Build | PIT by filing date |
 | Dilution filings (424B5 / S-3 / S-1) | SEC EDGAR full-text + submissions API | Free | Build | PIT by filing date |
-| Sector membership (PIT GICS proxy) | SPDR 11 sector ETF daily holdings (State Street) | Free | **Build** | Forward-snapshot + hard-coded reclassification discontinuities (§5.2) |
+| Sector membership (PIT GICS proxy) | SPDR 11 sector ETF daily holdings (State Street) — 🆕 snapshots kept in a **private** store (SSGA terms, §5.2) | Free | **Build** | Forward-snapshot + hard-coded reclassification discontinuities (§5.2) |
 | RS percentile, RVOL, MAs, slopes | Computed from daily OHLCV | Free | Build | Recompute as-of, past-only (The Wall) |
 | (Optional) attention tag | Wikimedia Pageviews API; Google Trends | Free | Build | PIT-clean, reproducible — see §6 |
 
@@ -388,11 +400,45 @@ Phase 1 runs entirely on **free-tier APIs + self-built pipelines — $0 subscrip
 ### 5.1 ⚠️ The survivorship landmine (top integrity risk of going all-free)
 Most free price sources serve **currently-listed** tickers only — delisted/merged names silently vanish, which can reintroduce the exact survivorship bias the OOS discipline exists to prevent. **Mitigation:** seed a delisted-ticker list from the EDGAR pipeline (filer coverage is survivorship-free), **or** explicitly scope Phase 1 backtests to a survivorship-limited universe and **flag it in results metadata**. Do not let "free daily" smuggle the bias back in unannounced.
 
+🆕 *(roadmap v10.0 CORRECTION 63)* The data spike (§5.4) records, for each candidate price source, whether delisted tickers are served. That answer decides between the two mitigations above before any backtest runs.
+
 ### 5.2 PIT GICS — built from SPDR holdings (confirmed: Built)
 You are not licensing GICS (proprietary to S&P/MSCI). You build **point-in-time sector membership consistent with how you trade it** — the 11 Select Sector SPDR ETFs *are* the investable sectors, so their holdings are ground truth. Pipeline: (1) snapshot the 11 ETF holdings daily, accumulating a true PIT history from project start; (2) for the pre-snapshot backtest window, approximate with coarse periodic membership and **hard-code the known reclassification discontinuities** (2015 Real Estate split; 2018 Communication Services; 2023 payments/retail moves); (3) validate a sample against current holdings. Forward snapshots are PIT-perfect; the historical window is a documented approximation — tolerable because the sector gate is judged at **tier level** (top/middle/bottom-third), robust to minor membership noise.
 
+🆕 *(roadmap v10.0 CORRECTION 63)* **Storage rule.** State Street's holdings pages say their content may not be reproduced, copied or transmitted without consent. Raw holdings snapshots therefore live in a **private** store (private repo or local lakehouse), never in the public repo. The public repo ships the snapshotter code, the schema, tests and a small **synthetic** fixture only. Derived outputs that are published (e.g., a tier label per sector per date) are aggregates, not the holdings files.
+
 ### 5.3 When to revisit paid data
 Stay free until one trigger fires: (a) free historical depth too thin for the backtest window; (b) the survivorship gap materially distorts results and a clean delisted universe isn't reconstructable for free; (c) you need **deep fundamentals** (margins, cash-vs-burn) for SW-A v3's fundamental gate — a separate, genuinely-buy need from earnings dates. A single ~$30/mo tier (e.g., Tiingo, which offers point-in-time fundamentals) would collapse several of these at once. Let the crucible's own results tell you when free is the binding constraint.
+
+🆕 *(roadmap v10.0 CORRECTION 63)* Tiingo's **free Starter tier** is now a Phase 1 *price* candidate (§5.4). The ~$30/mo trigger above still applies to paid fundamentals and higher limits. Locked decision #9 ($0 Phase 1) is unchanged.
+
+### 5.4 🆕 Data-source corrections and the data spike (roadmap v10.0 CORRECTION 63)
+
+A source check on 13 Oct 2026 found that three of the original free-tier assumptions no longer hold. The $0 decision stands; the price sources change.
+
+| Original assumption | What the provider says now | Consequence |
+|---|---|---|
+| Alpha Vantage `TIME_SERIES_DAILY_ADJUSTED` is free | It is a **premium** function. On `TIME_SERIES_DAILY`, `outputsize=full` is premium; `compact` (latest 100 bars) is free. Free usage is **25 requests/day** | AV becomes a short top-up and a cross-check only. It cannot backfill |
+| Finnhub candles are a free top-up | Finnhub staff: the free plan *never* had `/stock/candle` (GitHub issue #546) | Finnhub is removed from the price path. Its earnings calendar stays a candidate, to verify |
+| Stooq bulk CSV is a dependable backfill | Users report empty historical retrievals since late March 2026. Cause unconfirmed; reports mixed | Stooq stays a candidate, tested at the spike, not assumed |
+| *(new)* Tiingo Starter (free) | 50 requests/hour, 1,000/day, 500 unique symbols/month, 30+ years of daily history. Licence: **internal use only** — no display or redistribution | Strong backfill candidate. 500 symbols/month caps how fast the stock universe can load; ETFs + SPY fit easily |
+| *(new)* Alpaca Basic (free market data) | IEX real-time only; historical bars **from 2016**; most recent 15 minutes not available; 200 historical calls/min | Good for 2016+ daily bars and top-ups; already the paper broker (one vendor, one key set) |
+| State Street holdings are free to snapshot | Files are free to download; the site says content may not be reproduced or transmitted without consent | Snapshots stay private (§5.2) |
+
+**The spike (before deliverable #2 is built).** Pull the same 12 symbols (SPY + 11 SPDR ETFs) plus 5 stocks that were delisted or merged in the backtest window from each candidate. Record per source:
+
+1. Rows returned and earliest date.
+2. Adjusted vs raw, and whether split/dividend actions are available.
+3. Delisted tickers served (yes/no) — feeds §5.1.
+4. Rate-limit behaviour on a 12-symbol backfill.
+5. Licence line in one sentence (what may be published).
+6. Close-price agreement between sources on 20 random dates (tolerance stated in the ADR).
+
+Also verify the free status of Finnhub `/calendar/earnings` and Alpha Vantage `EARNINGS`. If either is gated, earnings dates fall back to SEC EDGAR 8-K Item 2.02 (already deliverable #3).
+
+**Output:** one ADR naming the primary and fallback price source, with the spike table attached. **No vendor price rows are committed to any repo** — the repo carries loaders, schemas, tests and synthetic fixtures only.
+
+**Falsifier for this correction.** If neither Tiingo Starter nor Alpaca Basic plus Stooq can give at least the backtest window for SPY + 11 ETFs at $0, trigger (a) in §5.3 fires and the paid-tier question returns to the roadmap.
 
 ---
 
@@ -475,10 +521,10 @@ Machine learning is an **overlay you earn, never a foundation you need.** The de
 | # | Deliverable | Acceptance criteria |
 |---|---|---|
 | 1 | Project setup | `src/` layout, `pyproject.toml` + `uv.lock` (uv), `py.typed`, pre-commit, CI green |
-| 2 | Data layer (free-first) | Stooq/AV/Finnhub daily loaders; SPY + 11 SPDR ETFs; Parquet/DuckDB; survivorship handling + metadata flag |
+| 2 | Data layer (free-first) | 🆕 Daily loaders for the **spike-selected** primary + fallback sources (§5.4 ADR; candidates Stooq / Tiingo Starter / Alpaca Basic; AV compact top-up only); SPY + 11 SPDR ETFs; Parquet/DuckDB; survivorship handling + metadata flag; no vendor rows committed |
 | 3 | EDGAR pipeline | Dilution filings (424B5/S-3/S-1) + 8-K earnings cross-check, PIT by filing date |
-| 4 | Earnings dates | Finnhub forward calendar + Alpha Vantage historical `reportedDate`, cached |
-| 5 | PIT GICS builder | SPDR holdings snapshotter + historical approximation + discontinuity hard-codes (§5.2) |
+| 4 | Earnings dates | Finnhub forward calendar + Alpha Vantage historical `reportedDate`, cached; 🆕 free access confirmed at the spike, else EDGAR 8-K Item 2.02 dates (§5.4) |
+| 5 | PIT GICS builder | SPDR holdings snapshotter + historical approximation + discontinuity hard-codes (§5.2); 🆕 raw snapshots in a private store, synthetic fixture in the public repo |
 | 6 | Cross-sectional ranking | Per-timestamp, past-only sector RS + stock RS percentile exposed via `ctx.cross_section` |
 | 7 | Strategy abstraction | Protocol + `_BaseStrategy` ABC + registry; **SW-A v3 and SW-B both registered** |
 | 8 | SW-A v3 implementation | Funnel (regime→sector→RS→setup); pullback reclaim + base breakout; look-ahead audit passes |
@@ -609,8 +655,8 @@ Live status is earned per strategy, independently, after Phase 2 parity holds. G
 | Param sweeps (optional) | VectorBT | Fast vectorized exploration |
 | Optimizer | Optuna | Walk-forward grid wrapper |
 | Storage | DuckDB + partitioned Parquet | Reuse AFC spine |
-| Price data | **Stooq (bulk) + Alpha Vantage + Finnhub** (all free) | Daily/weekly; SPY + 11 SPDR ETFs |
-| Fundamentals/events | **SEC EDGAR** (dilution + 8-K) + Finnhub/AV earnings (free) | Paid tier deferred (§5.3) |
+| Price data | 🆕 **Spike-selected free source** — candidates Stooq (bulk), Tiingo Starter, Alpaca Basic; Alpha Vantage compact top-up (§5.4) | Daily/weekly; SPY + 11 SPDR ETFs |
+| Fundamentals/events | **SEC EDGAR** (dilution + 8-K) + Finnhub/AV earnings (🆕 free access verified at spike; 8-K fallback) | Paid tier deferred (§5.3) |
 | Sector map | **SPDR ETF holdings snapshots** (self-built PIT GICS) | Free |
 | Sentiment/attention | **Wikimedia Pageviews API + Google Trends** (backtest); Reddit/X/StockTwits (paper forward-capture) | Free; sequenced per §6 |
 | Prediction / ML | **scikit-learn, statsmodels** (+ SHAP for factor importance) | Base-rate cohort → calibrated classifier; deterministic; LLM analyzes only (§6.5) |
@@ -911,7 +957,7 @@ Intraday strategies (IT-1, VWAP, Trap, AVWAP) remain in scope as later plugins. 
 | Own backtest harness | S1 ✅ | You own fill/look-ahead logic — the integrity story you can defend in interview |
 | **PIT data discipline, walk-forward CV, engine-parity gate** | **S1 ✅** | **The Wall, sealed OOS vault, overfitting ledger — the anti-overfitting spine** |
 | DuckDB + partitioned Parquet | S1 ✅ | Data spine (shared with AFC) |
-| Free-first data (Stooq, Alpha Vantage, Finnhub, SEC EDGAR) | S1 ✅ | Price, fundamentals, dilution/8-K events |
+| Free-first data (🆕 spike-selected: Stooq / Tiingo Starter / Alpaca Basic; Alpha Vantage, Finnhub, SEC EDGAR) | S1 ✅ | Price, fundamentals, dilution/8-K events; 🆕 vendor-licence and source-verification discipline (§5.4) |
 | Pydantic v2 | S1 ✅ | Config + structured LLM outputs |
 | Streamlit | S1 ✅ | Research dashboard + live monitor |
 | Ollama / local open-weight LLM | S1 ✅ | **Privacy routing — "LLM behind the Wall"; trading data never leaves the machine** |
