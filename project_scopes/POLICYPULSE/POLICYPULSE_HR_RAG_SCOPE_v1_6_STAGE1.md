@@ -4,7 +4,7 @@
 ## "Ask Your Policies" — Natural Language Access to Company Knowledge
 
 **Document Version:** 1.6 (🎯 **v10.0 ALIGNMENT** — Stage-1 foundation of the Applied-AI flagship; 3-stage model, destination Applied AI Engineer → FDE. "Gateway to S3" corrected to "Stage 3" [PROTECT] Prior v1.5 note archived below.)
-**Last Updated:** August 10, 2026  
+**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); Cursor MCP-client mentions annotated; substrate benchmark confirmed under C68; additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order table re-synced (one master easy → advanced order, every roadmap course this project uses, C50/C66 fixes); target-role and ship-then-search gate note; Q1 2027 apply-window mention annotated (C72); additive except the re-synced course table, same version)  
 **Status:** 📋 DRAFT — Awaiting Approval  
 **Author:** Manuel Reyes  
 **Strategic Priority:** 🧠 RAG FOUNDATION (Stage 1 of the Applied-AI flagship) — evolves to GraphRAG + agentic + eval/observability in Stage 3.
@@ -22,6 +22,8 @@
 
 **Portfolio role:** 🏁 **Flagship (lead)** — Stage 1 of the **Applied-AI flagship**. In v10.0, **flagship vs supporting = size & emphasis, not a quality tier — every project is production-grade.** Lead projects get new tooling first and are updated continuously as skills grow.
 
+🆕 **Target roles & search gate (roadmap v10.0 CORRECTION 72).** Public titles read **Analytics Engineer · Data Engineer · AI Engineer** — AE first, DE in parallel, AI Engineer as a third lane. The broad job search opens at a **ship-then-search gate: DataVault S2 + PolicyPulse S1 + PostCheck S1**, so this project is one of its three ships (its Stage 1). Cold applications pause until then; referral-led conversations continue. A dated apply window or month estimate elsewhere in this document is read under the gate — a planning estimate, not a search date. Text kept as recorded.
+
 **Stage-evolution arc:**
 
 | Stage | Theme | This project's layer |
@@ -31,9 +33,10 @@
 | **S3** | Applied AI (RAG/agentic + eval) | GraphRAG (Neo4j + ChromaDB) + agentic evaluator-optimizer + access-control retrieval + three-layer eval + Phoenix + MCP. |
 
 - **Every project's S2 adds:** ingestion → **dbt-tested models (CI-gated)** → **data contracts** (Great Expectations) → warehouse/lakehouse → **Airflow** (idempotent runs) → Docker/**ECS** → monitoring + written **postmortem** → **semantic/metrics layer**.
+- 🆕 **Data placement & warehouse (roadmap v10.0 CORRECTION 70).** The *warehouse/lakehouse* step above is **named per project, not assumed**: only **DataVault** runs a cloud warehouse — **Snowflake**, as a second dbt target for its S2 gold marts beside DuckDB; every other project stays on local **DuckDB / Postgres**, and its ADR says why. Three data classes decide where data lives: **synthetic** → public repo + CI · **licensed / private** (vendor terms forbid redistribution, or the owner's own personal data) → private local store — gitignored or a private repo — never committed or displayed raw · **regulated real** (participant data) → never leaves the employer's environment and never lands in a personal account or warehouse. For LLM routing, licensed and personal data run as `data_class="real"` (CORRECTION 68: Claude API or Azure OpenAI only). **This project:** synthetic HR policies only — no licensed or regulated data; ChromaDB / Neo4j / Postgres; **no cloud warehouse**.
 - **Every project's S3 adds:** RAG/GraphRAG/agentic layer + **three-layer eval** (per-query metrics · trajectory tracing · drift vs frozen golden set) + **observability (Arize Phoenix, OTel-native, free)** + MCP + **HITL** on irreversible actions.
 
-**Production standard (non-negotiable, ALL projects):** business-outcome headline · Mermaid diagram · **C4 Context diagram (+ Container view on lead flagships)** 🆕 · **`docs/adr/` — numbered, immutable Architecture Decision Records (context → decision → consequences)** 🆕 · Dockerfile · eval-metrics table · 15–30s demo GIF · "What I Learned" · **synthetic data only in public repos** · `pyproject.toml` + `uv.lock` + `src/` + `py.typed` + ruff + mypy · **structured logging (`structlog` over stdlib via `ProcessorFormatter`) + PII redaction processor · typed config (`pydantic-settings`, `SecretStr` credentials) · capped jittered retries (`stamina`)** · Conventional Commits · **🆕 `.pre-commit-config.yaml` — pinned hook set, enforced locally (v10.0 CORRECTION 21)**. *(🆕 C4 + ADR added per roadmap v10.0 CORRECTION 8, July 2026 — additive documentation discipline: the decision-and-defense artifacts Applied-AI/FDE interviews probe; same doc version, no structural change.)* **🆕 Toolchain (v10.0 CORRECTION 14, July 2026):** the C4 diagram and the Mermaid diagram come from **one source** — the architecture is modeled once in **Structurizr DSL** (`docs/architecture.dsl`, version-controlled) and the C4 Context/Container views are exported to **Mermaid** via `structurizr-cli` for the README, so the two never drift. Structurizr Lite is free and self-hosts in Docker (already required); model in Structurizr, render out to Mermaid. Additive; same doc version.* **🆕 Dual agentic harness (July 2026; CORRECTION 42):** every repo carries **both** harnesses — **`.opencode/`** and **`.claude/`** — generated from one shared prompt layer and governed by a single portable **`AGENTS.md`** contract, plus a **`hooks/guard.py`** `PreToolUse` guard that blocks `git commit`/`push` so every commit is human by construction. Concretely, `.opencode/` carries (`agents/` — subagent definitions where the filename becomes the agent name; `commands/` — `/`-invoked slash commands), plus **`AGENTS.md`** and **`opencode.jsonc`** at the root. This mirrors the existing `.cursor/rules/` setup rather than replacing it — OpenCode's `instructions[]` field can load `.cursor/rules/*.md` directly and combines them with `AGENTS.md`, so **one set of standards drives both harnesses** and neither drifts. Tooling discipline, not a portfolio artifact.*
+**Production standard (non-negotiable, ALL projects):** business-outcome headline · Mermaid diagram · **C4 Context diagram (+ Container view on lead flagships)** 🆕 · **`docs/adr/` — numbered, immutable Architecture Decision Records (context → decision → consequences)** 🆕 · Dockerfile · eval-metrics table · 15–30s demo GIF · "What I Learned" · **synthetic data only in public repos** · `pyproject.toml` + `uv.lock` + `src/` + `py.typed` + ruff + mypy · **structured logging (`structlog` over stdlib via `ProcessorFormatter`) + PII redaction processor · typed config (`pydantic-settings`, `SecretStr` credentials) · capped jittered retries (`stamina`)** · Conventional Commits · **🆕 `.pre-commit-config.yaml` — pinned hook set, enforced locally (v10.0 CORRECTION 21)**. *(🆕 C4 + ADR added per roadmap v10.0 CORRECTION 8, July 2026 — additive documentation discipline: the decision-and-defense artifacts Applied-AI/FDE interviews probe; same doc version, no structural change.)* **🆕 Toolchain (v10.0 CORRECTION 14, July 2026):** the C4 diagram and the Mermaid diagram come from **one source** — the architecture is modeled once in **Structurizr DSL** (`docs/architecture.dsl`, version-controlled) and the C4 Context/Container views are exported to **Mermaid** via `structurizr-cli` for the README, so the two never drift. Structurizr Lite is free and self-hosts in Docker (already required); model in Structurizr, render out to Mermaid. Additive; same doc version.* **🆕 Dual agentic harness (July 2026; CORRECTION 42):** every repo carries **both** harnesses — **`.opencode/`** and **`.claude/`** — generated from one shared prompt layer and governed by a single portable **`AGENTS.md`** contract, plus a **`hooks/guard.py`** `PreToolUse` guard that blocks `git commit`/`push` so every commit is human by construction. Concretely, `.opencode/` carries (`agents/` — subagent definitions where the filename becomes the agent name; `commands/` — `/`-invoked slash commands), plus **`AGENTS.md`** and **`opencode.jsonc`** at the root. This mirrors the existing `.cursor/rules/` setup rather than replacing it — OpenCode's `instructions[]` field can load `.cursor/rules/*.md` directly and combines them with `AGENTS.md`, so **one set of standards drives both harnesses** and neither drifts. Tooling discipline, not a portfolio artifact.* *🆕 (roadmap v10.0 CORRECTION 69 · ADR-0013, propagated by CORRECTION 70): `.cursor/` is retired — the shared rules now live in `.github/docs/prompts/rules/<name>.md`; OpenCode loads them through `instructions[]` and generated agent bodies, Claude Code through generated `.claude/rules/`. One set of standards still drives both harnesses. Text kept as recorded.*
 
 > **🆕 Pre-commit standard (roadmap v10.0 CORRECTION 21, August 2026).** This repo carries a pinned `.pre-commit-config.yaml`. **Governing rule: the hook set is a strict *subset* of the CI gate — CI stays authoritative, and no check exists locally that does not also run in CI.** Hooks are pinned by `rev:`, never floating. **Tier A (this repo):** `pre-commit/pre-commit-hooks` (`trailing-whitespace`, `end-of-file-fixer`, `check-yaml`, `check-toml`, `check-added-large-files`, `check-merge-conflict`, `detect-private-key`) · `astral-sh/ruff-pre-commit` → **`ruff-check` (with `--fix`) placed *before* `ruff-format`**, because the linter's fix behaviour can emit changes that then need reformatting (note: the linter hook id is `ruff-check`; the retired bare `ruff` id is not used) · `astral-sh/uv-pre-commit` → **`uv-lock`**, which is what turns the CORRECTION 13 reproducible-build claim from an assertion into an enforced invariant · **`gitleaks`** for secret scanning. **Tier C (`commit-msg` stage):** `conventional-pre-commit` — the Conventional Commits standard above is now **enforced, not merely declared**; install with `pre-commit install --hook-type commit-msg`.
 >
@@ -54,7 +57,7 @@
 >
 > 🧱 **It ships as a sibling package, not a rewrite.** `web/` sits alongside `src/policypulse/` and consumes the retrieval surface over HTTP. **The Python core is untouched** — ingestion, retrieval, fusion, the evaluator-optimizer loop, eval, and the FastMCP server all remain Python. **Produces the AI last-mile artifact a Python-only portfolio cannot show.**
 >
-> ⏱️ **Timing.** The sprint sits **immediately before the compressed Q1 2027 apply window** — re-timed from the retired "~Month 14" placement, which was set against the pre-resignation calendar — so the evidence is fresh at interview. It is **subordinate to DataVault S2 and never competes with the evidence gate.**
+> ⏱️ **Timing.** The sprint sits **immediately before the compressed Q1 2027 apply window** — re-timed from the retired "~Month 14" placement, which was set against the pre-resignation calendar — so the evidence is fresh at interview. It is **subordinate to DataVault S2 and never competes with the evidence gate.** 🆕 *(CORRECTION 72: the dated Q1 2027 window is retired — the broad search now opens at the ship-then-search gate (DataVault S2 + PolicyPulse S1 + PostCheck S1). The sprint's timing against the gate is not re-ruled here; read "apply window" as the gate until it is.)*
 >
 > ⚠️ **Privacy-routing amendment (CORRECTION 23) — binding.** The official Vercel starter repo ships **Vercel AI Gateway**, which routes prompts through Vercel. Under this portfolio's privacy-first model-routing rule that is **not acceptable for anything but synthetic data**. The gateway is **swapped for the direct `@ai-sdk/anthropic` provider** — a one-line change the SDK's provider-agnostic design makes trivial — and the build runs **synthetic policy corpus only**, the same constraint every public repo here already carries. **Recorded as an ADR in `docs/adr/` on two grounds, not one:** (a) *privacy* — prompts must not transit a third-party gateway; (b) 🆕 *architecture over platform* — an independent 2026 review of AI SDK 7 warns that when the best experience assumes AI Gateway, Vercel Workflows, Vercel Sandbox, Vercel Observability and Next.js together, teams **drift into a platform decision before making an architecture decision**. Declining the gateway is how this project keeps the SDK as a library rather than inheriting a platform.
 >
@@ -561,7 +564,7 @@ retrieval:
 - ✅ Escalation tickets generating for low-confidence answers
 - ✅ All 4 dashboard pages rendering
 - ✅ AI observability logging
-- ✅ **FastMCP server running locally** — `mcp_server/server.py` connects to ChromaDB, exposes 2 tools, demonstrable in Cursor settings → MCP servers
+- ✅ **FastMCP server running locally** — `mcp_server/server.py` connects to ChromaDB, exposes 2 tools, demonstrable in Cursor settings → MCP servers 🆕 *(CORRECTION 69, via C70: Cursor is retired — verify from Claude Desktop or Claude Code (`.mcp.json`); both take the same `mcpServers` shape.)*
 - ✅ Deployed to Streamlit Cloud
 - ✅ README with GIF, live demo link
 
@@ -714,7 +717,7 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-**Cursor / Claude Desktop Integration:**
+**Cursor / Claude Desktop Integration:** 🆕 *(CORRECTION 69, via C70: Cursor is retired — verify from Claude Desktop or Claude Code (`.mcp.json`); both take the same `mcpServers` shape.)*
 
 ```json
 // Cursor settings.json or Claude Desktop config
@@ -731,15 +734,17 @@ if __name__ == "__main__":
 
 **Testing Approach:**
 - `tests/test_mcp_server.py` — unit tests for each tool function (uses test ChromaDB fixture from conftest)
-- Manual integration test: launch Cursor → verify `policypulse` appears in MCP servers list → ask Cursor "what's our PTO policy?" → confirm tool invocation
+- Manual integration test: launch Cursor → verify `policypulse` appears in MCP servers list → ask Cursor "what's our PTO policy?" → confirm tool invocation 🆕 *(CORRECTION 69, via C70: Cursor is retired — verify from Claude Desktop or Claude Code (`.mcp.json`); both take the same `mcpServers` shape.)*
 - Document the integration with screenshots in `mcp_server/README.md` (recruiter-facing artifact)
 
 **Resume Signal:**
-"Exposed retrieval pipeline as a FastMCP server, enabling LLM-native clients (Cursor, Claude Desktop) to query the knowledge base via the Model Context Protocol — the 2026 industry standard for agent-tool integration."
+"Exposed retrieval pipeline as a FastMCP server, enabling LLM-native clients (Cursor, Claude Desktop) to query the knowledge base via the Model Context Protocol — the 2026 industry standard for agent-tool integration." 🆕 *(C69/C70: name only the clients actually tested.)*
 
 ---
 
 ## 11. Project Structure
+
+> 🆕 **Harness lines superseded — roadmap v10.0 CORRECTIONS 67 & 69 (ADR-0010 · ADR-0013), propagated by CORRECTION 70.** `.cursor/` is retired: rule sources live in `.github/docs/prompts/rules/<name>.md` (generated into `.claude/rules/` and the OpenCode agent bodies), command bodies in `.github/docs/prompts/commands/`, plan artifacts in `.github/plans/`; there is no `.cursorignore` and no Cursor hook, and a `.cursor/rules/…` reference anywhere in this document resolves to `.github/docs/prompts/rules/…`. Roles: **Claude Code plans and reviews; OpenCode executes, on code and synthetic data only.** Scaffold the harness from `project-scaffold.md` in `learning_journey`, not from the harness lines below, which are kept as recorded.
 
 ```
 policypulse/
@@ -1260,7 +1265,7 @@ Tests            Quality Tests    Chat Page
 | # | Heading | What goes under it | What does *not* |
 |---|---------|--------------------|-----------------|
 | **①** | **Production** | Containerised FastMCP + RAG service with a documented deploy path (Docker + CI) and structured logging. **Blocking eval gates are merge conditions, not reports** — RAG Triad (context relevance / groundedness / answer relevance), hallucination-injection results, confidence-based HR escalation behaviour. State retrieval freshness and failure/fallback behaviour. | A stack list is not a production claim. If nothing depends on it and nothing watches it, it is not in production — say so and move the content to Architecture. |
-| **②** | **Cost** | **Strongest Cost story in the portfolio.** Cost-per-query and p95 latency across inference substrates — produced directly by the roadmap's *substrate benchmark* (one eval suite, one corpus, local quantised via Ollama · cloud API · full-precision open model). Plus token discipline, local-vs-cloud routing policy, and embedding/re-index cost. Always name the mechanism, never just the number. | A number with no mechanism. And never a speed/cost win without its reliability disclosure — state the SLA the change held to. A win that hides a regression is the bait-and-switch reviewers watch for. |
+| **②** | **Cost** | **Strongest Cost story in the portfolio.** Cost-per-query and p95 latency across inference substrates — produced directly by the roadmap's *substrate benchmark* (one eval suite, one corpus, local quantised via Ollama · cloud API · full-precision open model). Plus token discipline, local-vs-cloud routing policy, and embedding/re-index cost. 🆕 *(CORRECTION 68, via C70: allowed as recorded — the corpus is synthetic, so the local substrate stays in the benchmark as a cost/latency comparison, not a privacy route.)* Always name the mechanism, never just the number. | A number with no mechanism. And never a speed/cost win without its reliability disclosure — state the SLA the change held to. A win that hides a regression is the bait-and-switch reviewers watch for. |
 | **③** | **Architecture** | GraphRAG design (Neo4j + ChromaDB), retrieval-strategy ADRs **with the rejected alternatives recorded**, C4 Context + Container, and the MCP tool boundary (read → approval-gated write). | Diagrams shown without the decision behind them. The ADR is what turns a diagram into evidence of judgement. |
 
 **Everything else in the standard follows these three** — evaluation-metrics table, 15–30s demo GIF, "What I Learned", Conventional Commit history. Order changes; content does not.
@@ -1339,54 +1344,76 @@ flowchart LR
 
 ## 📚 Courses & Certifications — take-order table (v10.0 reference)
 
-*Synced to roadmap **v10.0** (through CORRECTION 43). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**. **All certifications are self-funded** — the prior employer track ended, and CORRECTION 37 moved AB-620 to conditional: **eight committed ≈ $1,029**, ≈ **$1,594** if every conditional is taken. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
+*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. **One master order, filtered to this project:** stage first (S1 → S2 → S3); inside a stage, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; Pre-processing in S1 per the Build Progression), a stated prerequisite, or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
 
 ### 🎓 Take-order — PolicyPulse (Applied-AI flagship)
 
-| # | Course / Certification | Source | Cost | Stage | Why here, in this position |
-|---|---|---|---|---|---|
-| 1 | uv — Python Packaging & Environments | Astral docs + Sweigart quickstart | Free | S1 | **Before the first commit** — the repo standard depends on it. |
-| 2 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Hooks before history; `gitleaks` + `nbstripout` make *synthetic-only* mechanical. |
-| 3 | Introduction to Git and GitHub | Coursera · Google | Free (audit) | S1 | Branch → PR → self-review. |
-| 4 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Before the first retrieval-strategy ADR is written. |
-| 5 | Building with the Claude API | Anthropic Academy | Free | S1 | The SDK source-of-truth; everything downstream calls through it. |
-| 6 | IBM Generative AI Engineering PC (16 courses) | Coursera · IBM | Coursera Plus | S1 | The S1 spine — RAG, LangChain, fine-tuning, deployment. Long-running; start early. |
-| 7 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | S1 | The RAG Triad — the vocabulary the eval gates are written in. |
-| 8 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Eval-from-scratch. **Take before building the gate, not after.** |
-| 9 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | *Before* the FastMCP build, so the server is designed rather than discovered. |
-| 10 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Containerize the retrieval service. |
-| 11 | 30 Days of Streamlit | Streamlit | Free | S1 | The S1 answer surface. |
-| 12 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Testing and debugging discipline. |
-| 13 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | CS foundations; background track. |
-| 14 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 | Take once S1 build work is underway. |
-| 15 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | **Not by default** — trigger is a Microsoft-ecosystem specialization. |
-| 16 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Opens S2 — metadata and chunk tables live in a real database. |
-| 17 | dbt Fundamentals | dbt Labs | Free | S2 | Corpus and eval-result modelling. |
-| 18 | dbt Advanced Learning Paths (Analytics Engineering) | dbt Labs | Free | S2 | AE depth. |
-| 19 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Before rebuilding corpus manifests and eval frames. |
-| 20 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Scheduled re-index and eval runs. |
-| 21 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Infrastructure for the deployed service. |
-| 22 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | **The two that fill PolicyPulse's real gaps:** *Vector DBs & Retrieval DE* (vector schemas + retrieval security/governance — the course behind access-control-aware retrieval, which had none) and *Unstructured Data Engineering* (PII-safe corpus prep, citation-grade chunking). |
-| 23 | Vector Databases: from Embeddings to Applications | DeepLearning.AI | Free | S2 | Short; largely superseded by the AI-Native course above — skim if hours are tight. |
-| 24 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S1 | Same — the 1-hour version of what AI-Native teaches in 24. |
-| 25 | Knowledge Graphs for RAG | DeepLearning.AI × Neo4j | Free | S2 | The GraphRAG on-ramp before Neo4j work begins. |
-| 26 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | After the S2 data work exists. |
-| 27 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | Deploy-target credential. |
-| 28 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | Deferred — decided by the target employer's stack. |
-| 29 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Opens S3 — read → approval-gated write boundary. |
-| 30 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Agentic retrieval with a human gate. |
-| 31 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | LangSmith tracing for the eval spine. |
-| 32 | Agent Skills with Anthropic | Anthropic Academy | Free | S3 | Packaging reusable capability. |
-| 33 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Regression gates as merge conditions. |
-| 34 | HuggingFace LLM Course (formerly the NLP Course) | HuggingFace | Free | S3 | Restored to core in v10.0 — embeddings and tokenization depth. |
-| 35 | Neo4j GraphAcademy — Knowledge Graphs & GraphRAG | Neo4j | Free | S3 | GraphRAG, straight after the KG on-ramp. |
-| 36 | NVIDIA DLI: Building RAG Agents with LLMs | NVIDIA | Free | S3 | RAG agents; doubles as PolicyPulse evidence. |
-| 37 | AI-103 Learning Path — Foundry & Azure AI Agents | Microsoft Learn | Free | S3 | Free path backing the AI-103 exam. |
-| 38 | 🎖️ **Neo4j Certified Professional** | Neo4j | **Free** ✅ | S3 | Free — take as soon as GraphAcademy is done. |
-| 39 | 🎖️ **NVIDIA NCA-GENL** | NVIDIA | **$125** ✅ | S3 | GenAI credential. |
-| 40 | 🎖️ **AI-103** Azure AI Apps & Agents Developer | Microsoft | **$165** ✅ | S3 | Code-first Azure/Foundry. |
-| 41 | 🎖️ **Anthropic CCA-F** | Anthropic · Pearson VUE | **~$125** ✅ ⚠️ | S3 | Primary-SDK source-of-truth. |
-| 42 | 🎖️ **Databricks GenAI Engineer Associate** | Databricks | **$200** ✅ | S3 | Optional. |
+| # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
+|---|---|---|---|---|---|---|
+| 1 | Python for Everybody Specialization | Coursera · U. Michigan | Free (audit) | S1 | Beginner | Language floor — everything below assumes it. |
+| 2 | Mode Analytics SQL Tutorial | Mode | Free | S1 | Beginner | SQL fluency first — the most load-bearing skill in DE/AE postings. |
+| 3 | Introduction to Git and GitHub | Coursera · Google | Free (audit) | S1 | Beginner | Branch → PR → self-review. |
+| 4 | uv — Python Packaging & Environments | Astral docs + Sweigart quickstart | Free | S1 | Beginner | **Before the first commit** — the repo standard depends on it. |
+| 5 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Beginner | Hooks before history; `gitleaks` + `nbstripout` make *synthetic-only* mechanical. |
+| 6 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Intermediate | Before the first retrieval-strategy ADR is written. |
+| 7 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Beginner | Containerize the retrieval service. |
+| 8 | dbt Fundamentals | dbt Labs | Free | S2 row 5 · taken in S1, plan Weeks 5–6 (C56) | Beginner | Corpus and eval-result modelling. |
+| 9 | CS50: Introduction to Computer Science | edX · Harvard | Free | S1 | Beginner | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
+| 10 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Testing and debugging discipline. |
+| 11 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | Python for prompts and API calls — the bridge to the RAG SDK work. |
+| 12 | AI Prompting for Everyone | DeepLearning.AI | Free | S1 | Beginner | Flex (C56) — current prompting practice for answer synthesis; low hiring weight. |
+| 13 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The S1 answer surface. |
+| 14 | 30 Days of AI Challenge | Streamlit | Free | S1 | Beginner | Chat-UI patterns for the PolicyPulse front end. |
+| 15 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | The SDK source-of-truth; everything downstream calls through it. |
+| 16 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | Intermediate | *Before* the FastMCP build, so the server is designed rather than discovered. |
+| 17 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | dbt Labs | Free | S2 row 6 · starts plan Week 11 (C56) | Advanced | AE depth. |
+| 18 | IBM Generative AI Engineering PC (16 courses) | Coursera · IBM | Coursera Plus | S1 · starts Month 4 (C56) | Beginner (P) | The S1 spine — RAG, LangChain, fine-tuning, deployment. Long-running; start early. |
+| 19 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | Eval-from-scratch. **Take before building the gate, not after.** |
+| 20 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | S1 | Intermediate | The RAG Triad — the vocabulary the eval gates are written in. |
+| 21 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Short — the 1-hour version of what the IBM AI-Native PC teaches in 24 hours; skim if hours are tight. |
+| 22 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | Intermediate | CS foundations; background track. |
+| 23 | Statistics with Python Specialization — Inferential module first | Coursera · U. Michigan | Coursera Plus | S1 (elective) | Intermediate | Elective, useful here — confidence intervals on the RAG metrics. |
+| 24 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
+| 25 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default** — trigger is a Microsoft-ecosystem specialization. |
+| 26 | SQL for Data Science | Coursera · UC Davis | Coursera Plus | S2 | Beginner | SQL depth for the S2 ticket store and usage marts. |
+| 27 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Intermediate | Metadata and chunk tables live in a real database. |
+| 28 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | Before rebuilding corpus manifests and eval frames. |
+| 29 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Scheduled re-index and eval runs. |
+| 30 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure for the deployed service. |
+| 31 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | After the S2 data work exists. |
+| 32 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine behind S2 (S3 document storage, scheduled re-ingestion); DEA-C01 follows it. |
+| 33 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Deploy-target credential. |
+| 34 | Docker & Kubernetes Masterclass | Coursera · Packt | Coursera Plus | S2 | Intermediate | Production deployment of the RAG service. |
+| 35 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | — | Deferred — decided by the target employer's stack. |
+| 36 | Vector Databases: from Embeddings to Applications | DeepLearning.AI | Free | S2 | Beginner | Short; largely superseded by the IBM AI-Native PC later in S2 — skim if hours are tight. |
+| 37 | Retrieval Augmented Generation (RAG) — Production Ready | DeepLearning.AI | Free | S2 | Intermediate | Production RAG architecture and evaluation — PolicyPulse's core. |
+| 38 | Retrieval Augmented Generation (RAG) — Full Course | Coursera · DeepLearning.AI | Coursera Plus | S2 | Intermediate (P) | The full RAG lifecycle with Phoenix evaluation and observability. |
+| 39 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | Intermediate | **The two that fill PolicyPulse's real gaps:** *Vector DBs & Retrieval DE* (vector schemas + retrieval security/governance — the course behind access-control-aware retrieval, which had none) and *Unstructured Data Engineering* (PII-safe corpus prep, citation-grade chunking). |
+| 40 | Knowledge Graphs for RAG | DeepLearning.AI × Neo4j | Free | S2 | Intermediate | The GraphRAG on-ramp before Neo4j work begins. |
+| 41 | Neo4j GraphAcademy — Knowledge Graphs & GraphRAG | Neo4j | Free | S3 row 13 · pulled to follow KG for RAG | Intermediate | GraphRAG, straight after the KG on-ramp. |
+| 42 | 🎖️ **Neo4j Certified Professional** | Neo4j | **Free** ✅ | S3 · right after GraphAcademy | — | Free — take as soon as GraphAcademy is done. |
+| 43 | TypeScript + MCP Server Sprint — HF MCP Course · Total TypeScript + Zod · MCP TS SDK | Hugging Face + Total TypeScript + MCP docs | Free | S2 | Intermediate | A TypeScript variant of the FastMCP server — the MCP-server keyword in TS. |
+| 44 | Vercel AI SDK — AI last-mile build | Vercel Academy | Free | S2 (inside the sprint's 2 weeks) | Intermediate | The roadmap's build target: a streaming Claude-powered UI over PolicyPulse's retrieval. |
+| 45 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — agent patterns before the evaluator-optimizer graph. |
+| 46 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
+| 47 | Agent Skills with Anthropic | Anthropic Academy | Free | S3 | Beginner | Packaging reusable capability. |
+| 48 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Intermediate | Read → approval-gated write boundary. |
+| 49 | Evaluating AI Agents | DeepLearning.AI | Free | S3 | Intermediate | Evaluators for the retriever → verifier → responder loop. |
+| 50 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Intermediate | Agentic retrieval with a human gate. |
+| 51 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | Intermediate | LangSmith tracing for the eval spine. |
+| 52 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Intermediate | Regression gates as merge conditions. |
+| 53 | Generative AI with Large Language Models | Coursera · AWS + DeepLearning.AI | Coursera Plus | S3 | Intermediate | ML-literacy anchor before the S3 embedding fine-tune. |
+| 54 | HuggingFace LLM Course (formerly the NLP Course) | HuggingFace | Free | S3 | Intermediate | Restored to core in v10.0 — embeddings and tokenization depth. |
+| 55 | Finetuning Large Language Models | DeepLearning.AI | Free | S3 | Intermediate | The S3 HR-domain embedding fine-tune, done once and properly. |
+| 56 | Fast & Efficient LLM Inference with vLLM | DeepLearning.AI | Free | S3 | Advanced | The cost/latency side of the substrate benchmark (C68: allowed on the synthetic corpus). |
+| 57 | AI-103 Learning Path — Foundry & Azure AI Agents | Microsoft Learn | Free | S3 | Intermediate | Free path backing the AI-103 exam. |
+| 58 | 🎖️ **AI-103** Azure AI Apps & Agents Developer | Microsoft | **$165** ✅ | S3 | — | Code-first Azure/Foundry. |
+| 59 | NVIDIA DLI: Building RAG Agents with LLMs | NVIDIA | Free | S3 | Intermediate | RAG agents; doubles as PolicyPulse evidence. |
+| 60 | 🎖️ **NVIDIA NCA-GENL** | NVIDIA | **$125** ✅ | S3 | — | GenAI credential. |
+| 61 | 🎖️ **Databricks GenAI Engineer Associate** | Databricks | **$200** ✅ | S3 | — | Optional. |
+| 62 | ⏸️ 🎖️ **Anthropic Claude exam — CONDITIONAL** *(CORRECTION 50)* | Anthropic · Pearson VUE | **~$125 each** ⚠️ | S3 | — | **Conditional (C50):** every Claude exam requires Claude Partner Network access — **CCDV-F first**, **CCA-F** after; the free Anthropic Academy certificates are the evidence meanwhile. Kept for: Primary-SDK source-of-truth. |
+
+> 🆕 **Course map (CORRECTION 73).** Every course in the roadmap is mapped to the projects whose skills it builds; a course missing here is used by another project, not dropped. The master order, the project × course matrix, the items deliberately left unmapped and the row-by-row audit of this re-sync are in [`revisions/C73_COURSE_TAKE_ORDER_MAP.md`](../revisions/C73_COURSE_TAKE_ORDER_MAP.md).
 
 > **🎯 Stage 3 deliverable (CORRECTION 8):** ADR set + C4 diagram + **architecture-defense rehearsal** — present and defend the design against a reviewer, mirroring the FDE panel format.
 
