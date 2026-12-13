@@ -6,7 +6,7 @@
 ## "Chat With Your Data" — Production-Grade Natural Language Analytics
 
 **Document Version:** 2.1 (🎯 **v10.0 REALIGNMENT + STAGE-1 REFOCUS** — §1–7 rewritten from the retired "DataVault Analyst / chat-with-Excel" framing to the **1099 reconciliation core** (Matrix + Relius → normalize → reconcile → Box-7 derivation → corrections analytics). The conversational Analyst moved to **S3** in the Full-Production companion. Prior v2.0 note follows.) — v2.0 note: (🎯 **v10.0 REALIGNMENT** — reframed as the **DataVault / 1099 Data Platform**, the DE/AE flagship. The reconciliation core (Matrix + Relius → normalize → reconcile → 1099-R tax codes) is S1–S2; the PandasAI "chat with your data" Analyst is folded in as the **S3 Applied-AI layer** over the marts. 3-stage model; destination Applied AI Engineer → FDE. Prior v1.5 note archived below.)
-**Last Updated:** August 10, 2026  
+**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling — Snowflake as the second dbt target for the S2 gold marts; local-model routing annotated (C68); harness note on the project tree (C67/C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order table re-synced (one master easy → advanced order, every roadmap course this project uses, C50/C66 fixes); BI-layer pointer (C71); target-role and ship-then-search gate note (C72); additive except the re-synced course table, same version)  
 **Status:** 📋 DRAFT — Awaiting Approval  
 **Author:** Manuel Reyes  
 **Strategic Priority:** 🏁 DE/AE FLAGSHIP — production financial **reconciliation** platform (deployed at Daybright); dual-labeled Data Engineer / Analytics Engineer for keyword coverage.
@@ -24,18 +24,22 @@
 
 **Portfolio role:** 🏁 **Flagship (lead)** — the **Data Engineering / Analytics Engineering flagship**; retains scheduling priority (feeds the first external move). In v10.0, **flagship vs supporting = size & emphasis, not a quality tier — every project is production-grade.** Lead projects get new tooling first and are updated continuously as skills grow.
 
+🆕 **Target roles & search gate (roadmap v10.0 CORRECTION 72).** Public titles read **Analytics Engineer · Data Engineer · AI Engineer** — AE first, DE in parallel, AI Engineer as a third lane. The broad job search opens at a **ship-then-search gate: DataVault S2 + PolicyPulse S1 + PostCheck S1**, so this project is one of its three ships (its S2 hardening). Cold applications pause until then; referral-led conversations continue. A dated apply window or month estimate elsewhere in this document is read under the gate — a planning estimate, not a search date. Text kept as recorded.
+
 **Stage-evolution arc:**
 
 | Stage | Theme | This project's layer |
 |---|---|---|
 | **S1** | Foundation (GenAI-first core) | Reconciliation core — ingest distribution-transaction reports from **Matrix + Relius**, normalize to one transaction model, reconcile across sources, derive & validate **1099-R tax codes**, flag corrections by transaction type × week/month. |
-| **S2** | DE/AE hardening | Full DE/AE platform — staging + reconciliation + tax-rule **dbt models with tests** (assert totals reconcile; quarantine unmatched) · warehouse (Postgres/DuckDB → Snowflake) · Airflow (idempotent weekly/monthly) · Docker/ECS · monitoring + postmortem · **semantic/metrics layer** (the AE story). |
+| **S2** | DE/AE hardening | Full DE/AE platform — staging + reconciliation + tax-rule **dbt models with tests** (assert totals reconcile; quarantine unmatched) · warehouse (Postgres/DuckDB → Snowflake) · Airflow (idempotent weekly/monthly) · Docker/ECS · monitoring + postmortem · **semantic/metrics layer** (the AE story). 🆕 *(C70: Snowflake joins as a **second dbt target** for the gold marts — DuckDB stays the dev/CI engine; Full-Production §9.2.)* |
 | **S3** | Applied AI (RAG/agentic + eval) | Applied-AI layer — the **folded-in DataVault *Analyst***: natural-language querying + AI-assisted corrections/exception explanation over the reconciliation marts (text-to-SQL / RAG, PII-safe, structured outputs, HITL); faithfulness ≥ 0.9 on financial answers + Phoenix tracing. |
 
 - **Every project's S2 adds:** ingestion → **dbt-tested models (CI-gated)** → **data contracts** (Great Expectations) → warehouse/lakehouse → **Airflow** (idempotent runs) → Docker/**ECS** → monitoring + written **postmortem** → **semantic/metrics layer**.
+- 🆕 **Data placement & warehouse (roadmap v10.0 CORRECTION 70).** The *warehouse/lakehouse* step above is **named per project, not assumed**: only **DataVault** runs a cloud warehouse — **Snowflake**, as a second dbt target for its S2 gold marts beside DuckDB; every other project stays on local **DuckDB / Postgres**, and its ADR says why. Three data classes decide where data lives: **synthetic** → public repo + CI · **licensed / private** (vendor terms forbid redistribution, or the owner's own personal data) → private local store — gitignored or a private repo — never committed or displayed raw · **regulated real** (participant data) → never leaves the employer's environment and never lands in a personal account or warehouse. For LLM routing, licensed and personal data run as `data_class="real"` (CORRECTION 68: Claude API or Azure OpenAI only). **This project:** the public repo is the synthetic reconstruction; real participant data never leaves Daybright. **Warehouse: one dbt project, two targets** — DuckDB for dev and PR CI, **Snowflake for the S2 gold marts** (Full-Production §9.1 trigger (c) recorded as fired; guardrails and cost in Full-Production §9.2).
+- 🆕 **BI layer (roadmap v10.0 CORRECTION 71).** The S2 platform adds **one public Tableau dashboard** on the synthetic gold marts, declared as a **dbt exposure** — business logic stays in dbt, Tableau only displays it. Production patterns and guardrails: Full-Production §5.3. Course: Google Business Intelligence PC (take-order table).
 - **Every project's S3 adds:** RAG/GraphRAG/agentic layer + **three-layer eval** (per-query metrics · trajectory tracing · drift vs frozen golden set) + **observability (Arize Phoenix, OTel-native, free)** + MCP + **HITL** on irreversible actions.
 
-**Production standard (non-negotiable, ALL projects):** business-outcome headline · Mermaid diagram · **C4 Context diagram (+ Container view on lead flagships)** 🆕 · **`docs/adr/` — numbered, immutable Architecture Decision Records (context → decision → consequences)** 🆕 · Dockerfile · eval-metrics table · 15–30s demo GIF · "What I Learned" · **synthetic data only in public repos** · `pyproject.toml` + `uv.lock` + `src/` + `py.typed` + ruff + mypy · **structured logging (`structlog` over stdlib via `ProcessorFormatter`) + PII redaction processor · typed config (`pydantic-settings`, `SecretStr` credentials) · capped jittered retries (`stamina`)** · Conventional Commits · **🆕 `.pre-commit-config.yaml` — pinned hook set, enforced locally (v10.0 CORRECTION 21)**. *(🆕 C4 + ADR added per roadmap v10.0 CORRECTION 8, July 2026 — additive documentation discipline: the decision-and-defense artifacts Applied-AI/FDE interviews probe; same doc version, no structural change.)* **🆕 Toolchain (v10.0 CORRECTION 14, July 2026):** the C4 diagram and the Mermaid diagram come from **one source** — the architecture is modeled once in **Structurizr DSL** (`docs/architecture.dsl`, version-controlled) and the C4 Context/Container views are exported to **Mermaid** via `structurizr-cli` for the README, so the two never drift. Structurizr Lite is free and self-hosts in Docker (already required); model in Structurizr, render out to Mermaid. Additive; same doc version.* **🆕 Dual agentic harness (July 2026; CORRECTION 42):** every repo carries **both** harnesses — **`.opencode/`** and **`.claude/`** — generated from one shared prompt layer and governed by a single portable **`AGENTS.md`** contract, plus a **`hooks/guard.py`** `PreToolUse` guard that blocks `git commit`/`push` so every commit is human by construction. Concretely, `.opencode/` carries (`agents/` — subagent definitions where the filename becomes the agent name; `commands/` — `/`-invoked slash commands), plus **`AGENTS.md`** and **`opencode.jsonc`** at the root. This mirrors the existing `.cursor/rules/` setup rather than replacing it — OpenCode's `instructions[]` field can load `.cursor/rules/*.md` directly and combines them with `AGENTS.md`, so **one set of standards drives both harnesses** and neither drifts. Tooling discipline, not a portfolio artifact.*
+**Production standard (non-negotiable, ALL projects):** business-outcome headline · Mermaid diagram · **C4 Context diagram (+ Container view on lead flagships)** 🆕 · **`docs/adr/` — numbered, immutable Architecture Decision Records (context → decision → consequences)** 🆕 · Dockerfile · eval-metrics table · 15–30s demo GIF · "What I Learned" · **synthetic data only in public repos** · `pyproject.toml` + `uv.lock` + `src/` + `py.typed` + ruff + mypy · **structured logging (`structlog` over stdlib via `ProcessorFormatter`) + PII redaction processor · typed config (`pydantic-settings`, `SecretStr` credentials) · capped jittered retries (`stamina`)** · Conventional Commits · **🆕 `.pre-commit-config.yaml` — pinned hook set, enforced locally (v10.0 CORRECTION 21)**. *(🆕 C4 + ADR added per roadmap v10.0 CORRECTION 8, July 2026 — additive documentation discipline: the decision-and-defense artifacts Applied-AI/FDE interviews probe; same doc version, no structural change.)* **🆕 Toolchain (v10.0 CORRECTION 14, July 2026):** the C4 diagram and the Mermaid diagram come from **one source** — the architecture is modeled once in **Structurizr DSL** (`docs/architecture.dsl`, version-controlled) and the C4 Context/Container views are exported to **Mermaid** via `structurizr-cli` for the README, so the two never drift. Structurizr Lite is free and self-hosts in Docker (already required); model in Structurizr, render out to Mermaid. Additive; same doc version.* **🆕 Dual agentic harness (July 2026; CORRECTION 42):** every repo carries **both** harnesses — **`.opencode/`** and **`.claude/`** — generated from one shared prompt layer and governed by a single portable **`AGENTS.md`** contract, plus a **`hooks/guard.py`** `PreToolUse` guard that blocks `git commit`/`push` so every commit is human by construction. Concretely, `.opencode/` carries (`agents/` — subagent definitions where the filename becomes the agent name; `commands/` — `/`-invoked slash commands), plus **`AGENTS.md`** and **`opencode.jsonc`** at the root. This mirrors the existing `.cursor/rules/` setup rather than replacing it — OpenCode's `instructions[]` field can load `.cursor/rules/*.md` directly and combines them with `AGENTS.md`, so **one set of standards drives both harnesses** and neither drifts. Tooling discipline, not a portfolio artifact.* *🆕 (roadmap v10.0 CORRECTION 69 · ADR-0013, propagated by CORRECTION 70): `.cursor/` is retired — the shared rules now live in `.github/docs/prompts/rules/<name>.md`; OpenCode loads them through `instructions[]` and generated agent bodies, Claude Code through generated `.claude/rules/`. One set of standards still drives both harnesses. Text kept as recorded.*
 
 > **🆕 Pre-commit standard (roadmap v10.0 CORRECTION 21, August 2026).** This repo carries a pinned `.pre-commit-config.yaml`. **Governing rule: the hook set is a strict *subset* of the CI gate — CI stays authoritative, and no check exists locally that does not also run in CI.** Hooks are pinned by `rev:`, never floating. **Tier A (this repo):** `pre-commit/pre-commit-hooks` (`trailing-whitespace`, `end-of-file-fixer`, `check-yaml`, `check-toml`, `check-added-large-files`, `check-merge-conflict`, `detect-private-key`) · `astral-sh/ruff-pre-commit` → **`ruff-check` (with `--fix`) placed *before* `ruff-format`**, because the linter's fix behaviour can emit changes that then need reformatting (note: the linter hook id is `ruff-check`; the retired bare `ruff` id is not used) · `astral-sh/uv-pre-commit` → **`uv-lock`**, which is what turns the CORRECTION 13 reproducible-build claim from an assertion into an enforced invariant · **`gitleaks`** for secret scanning. **Tier C (`commit-msg` stage):** `conventional-pre-commit` — the Conventional Commits standard above is now **enforced, not merely declared**; install with `pre-commit install --hook-type commit-msg`. **Tier B (this repo handles notebooks):** **`nbstripout`** — strips notebook output before Git sees it. This extends the CORRECTION 16 PII choke point from the *logging* boundary to the *git* boundary; combined with `detect-private-key` and `gitleaks` it is the commit-time enforcement of the **synthetic-data-only-in-public-repos** rule, which otherwise depends on remembering to clear output every single time. **DataVault-specific:** because this repo's lineage traces to live ERISA-regulated 1099 data, `nbstripout` + `detect-private-key` + `gitleaks` are the **commit-time enforcement of the ERISA deposition-test guardrail** — the point is that no participant-level value can reach a public repo even by accident, and that the control is *demonstrable* rather than asserted. This is a defensible answer to "how do you keep regulated data out of a public portfolio?", which is the question this project invites.
 >
@@ -397,7 +401,7 @@ Relius export ─┘                                          │
 
 | Task | Details | Output |
 |---|---|---|
-| **Provider abstraction** | Provider-agnostic LLM layer (config-selected; local Ollama option for sensitive runs) | `src/ai/provider.py` |
+| **Provider abstraction** | Provider-agnostic LLM layer (config-selected; local Ollama option for sensitive runs) | `src/ai/provider.py` 🆕 *(superseded — roadmap v10.0 CORRECTION 68 · ADR-0012, propagated by C70: real data → Claude API or Azure OpenAI only, failing closed; Gemini, OpenRouter and local models → synthetic or public data only. Text kept as recorded.)* |
 | **Structured outputs** | Frozen `ExceptionExplanation` Pydantic schema | `src/ai/schemas.py` |
 | **Explanation generator** | Break → plain-language cause + suggested next action | `src/ai/explain.py` |
 | **PII guardrails** | Output scan (SSN/name/DOB patterns) before display | `src/ai/guardrails.py` |
@@ -508,7 +512,7 @@ disclaimer:
 |----------|------------|
 | Web Framework | Streamlit |
 | Charts | Plotly |
-| **AI (Primary)** | **LLM SDK — provider-agnostic (config-selected; local Ollama option for sensitive runs)** |
+| **AI (Primary)** | **LLM SDK — provider-agnostic (config-selected; local Ollama option for sensitive runs)** 🆕 *(superseded — roadmap v10.0 CORRECTION 68 · ADR-0012, propagated by C70: real data → Claude API or Azure OpenAI only, failing closed; Gemini, OpenRouter and local models → synthetic or public data only. Text kept as recorded.)* |
 | **AI Scope (S1)** | **Exception explanations only — structured, evaluated, PII-guarded. Conversational/PandasAI querying is the S3 Analyst layer (see Full-Production scope)** |
 | **Structured Outputs** | **Pydantic v2 (response validation)** |
 | **AI Observability** | **Python logging + token/cost/latency tracking** |
@@ -519,6 +523,8 @@ disclaimer:
 ---
 
 ## 10. Project Structure
+
+> 🆕 **Harness lines superseded — roadmap v10.0 CORRECTIONS 67 & 69 (ADR-0010 · ADR-0013), propagated by CORRECTION 70.** `.cursor/` is retired: rule sources live in `.github/docs/prompts/rules/<name>.md` (generated into `.claude/rules/` and the OpenCode agent bodies), command bodies in `.github/docs/prompts/commands/`, plan artifacts in `.github/plans/`; there is no `.cursorignore` and no Cursor hook, and a `.cursor/rules/…` reference anywhere in this document resolves to `.github/docs/prompts/rules/…`. Roles: **Claude Code plans and reviews; OpenCode executes, on code and synthetic data only.** Scaffold the harness from `project-scaffold.md` in `learning_journey`, not from the harness lines below, which are kept as recorded.
 
 ```
 datavault-analyst/
@@ -1040,7 +1046,7 @@ flowchart LR
 | **dbt + tests** | **S2** | **Staging + reconciliation + tax-rule models; assert totals reconcile; quarantine unmatched** |
 | **Data contracts (Great Expectations)** | **S2** | **Quality gates on ingested reports — blocking in CI** |
 | **Airflow** | **S2** | **Idempotent weekly/monthly reconciliation runs** |
-| **Warehouse (PostgreSQL/DuckDB → Snowflake)** | **S2** | **Marts serving reconciliation + corrections analytics** |
+| **Warehouse (PostgreSQL/DuckDB → Snowflake)** | **S2** | **Marts serving reconciliation + corrections analytics** 🆕 *(C70: Snowflake target for gold — Full-Production §9.2)* |
 | **Semantic / metrics layer** | **S2** | **The Analytics-Engineering story — governed definitions of "correction", "exception"** |
 | **Terraform + AWS (S3, RDS, ECS/Fargate)** | **S2** | **Reproducibly-provisioned, containerized deployment** |
 | **Monitoring + written postmortem** | **S2** | **Failure handling evidence — what broke, what you changed** |
@@ -1056,50 +1062,67 @@ flowchart LR
 
 ## 📚 Courses & Certifications — take-order table (v10.0 reference)
 
-*Synced to roadmap **v10.0** (through CORRECTION 43). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**. **All certifications are self-funded** — the prior employer track ended, and CORRECTION 37 moved AB-620 to conditional: **eight committed ≈ $1,029**, ≈ **$1,594** if every conditional is taken. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
+*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. **One master order, filtered to this project:** stage first (S1 → S2 → S3); inside a stage, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; Pre-processing in S1 per the Build Progression), a stated prerequisite, or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
 
 ### 🎓 Take-order — the 1099 / DataVault DE-AE flagship
 
-| # | Course / Certification | Source | Cost | Stage | Why here, in this position |
-|---|---|---|---|---|---|
-| 1 | Python for Everybody Specialization | Coursera · U. Michigan | Free (audit) | S1 | Language floor before anything is written for a regulated pipeline. |
-| 2 | Mode Analytics SQL Tutorial | Mode | Free | S1 | SQL fluency — the ingest/reconcile logic is expressed in SQL long before dbt. |
-| 3 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Unit tests and debugging; the reconciliation gate is only trustworthy if it is tested. |
-| 4 | uv — Python Packaging & Environments | Astral docs + Sweigart quickstart | Free | S1 | **Take before the first commit** — every repo standard downstream assumes `uv.lock` exists. |
-| 5 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Immediately after uv: hooks must exist before there is history to protect. |
-| 6 | Introduction to Git and GitHub | Coursera · Google | Free (audit) | S1 | Branch → PR → self-review. Solo-repo fluency is proven; team workflow is the untested skill. |
-| 7 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Before the first architecture decision, so ADR-001 is written properly rather than back-filled. |
-| 8 | AI Python for Beginners | DeepLearning.AI | Free | S1 | LLM basics ahead of the S1 exception-explanation layer. |
-| 9 | Building with the Claude API | Anthropic Academy | Free | S1 | Structured outputs — the exception explainer must return typed objects, not prose. |
-| 10 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S1 | Exception-document parsing. |
-| 11 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Containerize before deploy work begins. |
-| 12 | 30 Days of Streamlit | Streamlit | Free | S1 | Thin review surface for reconciliation exceptions. |
-| 13 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | CS foundations; runs in the background, no dependency blocks on it. |
-| 14 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 | Cheapest committed exam; take once S1 build work is underway. |
-| 15 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | **Do not take by default.** Single trigger: a deliberate Microsoft-ecosystem specialization. |
-| 16 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Opens S2 — warehouse modelling and query plans before dbt is introduced. |
-| 17 | dbt Fundamentals | dbt Labs | Free | S2 | The core AE skill; the reconciliation rules move into tested models here. |
-| 18 | dbt Advanced Learning Paths (Analytics Engineering) | dbt Labs | Free | S2 | Straight after Fundamentals — this is the Analytics-Engineer differentiator. |
-| 19 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | **The course behind the S2 optional engine upgrade.** Take before touching ingestion. |
-| 20 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Orchestration once there are tested models worth scheduling. |
-| 21 | Apache Kafka 101 | Confluent Developer | Free | S2 | Streaming literacy for the ingestion story. |
-| 22 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Infrastructure as code ahead of the ECS deploy. |
-| 23 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | All three gap-filling courses land here: PII-safe corpora, vector schemas + retrieval governance for the S3 analyst layer, reproducible ML-ready datasets. |
-| 24 | Snowflake Data Engineering PC | Coursera · Snowflake | Coursera Plus | S2 | The one warehouse taken deep, paired with dbt. |
-| 25 | Databricks Academy — Data Engineering with Spark | Databricks | Free | S2 | Spark literacy; lakehouse breadth. |
-| 26 | BigQuery for Data Analysts | Google Cloud | Free | S2 | Awareness only — enough to speak to a GCP stack. |
-| 27 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | After the dbt + Airflow work exists to talk about. |
-| 28 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | Immediately after DP-700; the S3/Glue/Kinesis surface is the deploy target. |
-| 29 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | Deferred on purpose — the deciding input is the target employer's stack. |
-| 30 | ⏸️ **dbt Analytics Engineering** | dbt Labs | ~$200 — **CONDITIONAL** | S2 | Only if the apply-list names it; the tested dbt project is the real signal. |
-| 31 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Opens S3 — the HITL pattern behind gated AI corrections. |
-| 32 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | Tracing and evaluation for the analyst layer. |
-| 33 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Regression gates on the NL-query surface. |
-| 34 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Text-to-SQL / RAG-over-marts exposed as tools. |
-| 35 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Revisited at depth once there is a real eval set. |
-| 36 | 🎖️ **Anthropic CCA-F** | Anthropic · Pearson VUE | **~$125** ✅ ⚠️ | S3 | Agentic orchestration source-of-truth. |
-| 37 | 🎖️ **AI-103** Azure AI Apps & Agents Developer | Microsoft | **$165** ✅ | S3 | Code-first Azure/Foundry — the committed Microsoft credential. |
-| 38 | 🎖️ **Databricks GenAI Engineer Associate** | Databricks | **$200** ✅ | S3 | Optional; reads as both a GenAI and a DE cert. |
+| # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
+|---|---|---|---|---|---|---|
+| 1 | Python for Everybody Specialization | Coursera · U. Michigan | Free (audit) | S1 | Beginner | Language floor before anything is written for a regulated pipeline. |
+| 2 | Mode Analytics SQL Tutorial | Mode | Free | S1 | Beginner | SQL fluency — the ingest/reconcile logic is expressed in SQL before it becomes dbt. |
+| 3 | Introduction to Git and GitHub | Coursera · Google | Free (audit) | S1 | Beginner | Branch → PR → self-review. Solo-repo fluency is proven; team workflow is the untested skill. |
+| 4 | uv — Python Packaging & Environments | Astral docs + Sweigart quickstart | Free | S1 | Beginner | **Take before the first commit** — every repo standard downstream assumes `uv.lock` exists. |
+| 5 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Beginner | Immediately after uv: hooks must exist before there is history to protect. |
+| 6 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Intermediate | Before the first architecture decision, so ADR-001 is written properly rather than back-filled. |
+| 7 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Beginner | Containerize before deploy work begins. |
+| 8 | dbt Fundamentals | dbt Labs | Free | S2 row 5 · taken in S1, plan Weeks 5–6 (C56) | Beginner | The core AE skill; the reconciliation rules move into tested models here. |
+| 9 | CS50: Introduction to Computer Science | edX · Harvard | Free | S1 | Beginner | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
+| 10 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Unit tests and debugging; the reconciliation gate is only trustworthy if it is tested. |
+| 11 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | LLM basics ahead of the S1 exception-explanation layer. |
+| 12 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | Thin review surface for reconciliation exceptions. |
+| 13 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | Structured outputs — the exception explainer must return typed objects, not prose. |
+| 14 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | Intermediate | Primer before MCP — Advanced; the S3 Analyst exposes its tools through MCP. |
+| 15 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | dbt Labs | Free | S2 row 6 · starts plan Week 11 (C56) | Advanced | After Fundamentals — the Analytics-Engineer differentiator. |
+| 16 | ⏸️ **dbt Analytics Engineering** | dbt Labs | ~$200 — **CONDITIONAL** | S2 · conditional (C37) | — | Only if the apply-list names it; the tested dbt project is the real signal. 🆕 *C66: ~$200 stands — no individual voucher route.* |
+| 17 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | Eval from scratch for the S1 exception explainer's gate; revisited at depth once the S3 Analyst has a real eval set. |
+| 18 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | S1 | Intermediate | RAG Triad vocabulary for the S3 Analyst's grounding over metric definitions. |
+| 19 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Exception-document parsing. |
+| 20 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | Intermediate | CS foundations; runs in the background, no dependency blocks on it. |
+| 21 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Cheapest committed exam; take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
+| 22 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Do not take by default.** Single trigger: a deliberate Microsoft-ecosystem specialization. |
+| 23 | Data Engineering Foundations Specialization | Coursera · IBM | Coursera Plus | S2 | Beginner | Opens S2 — the DE lifecycle vocabulary the platform is built on. |
+| 24 | SQL for Data Science | Coursera · UC Davis | Coursera Plus | S2 | Beginner | Advanced SQL before the reconciliation rules deepen in dbt. |
+| 25 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Intermediate | Warehouse modelling and query plans under the dbt models. |
+| 26 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | **The course behind the S2 optional engine upgrade.** Take before touching ingestion. |
+| 27 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Orchestration once there are tested models worth scheduling. |
+| 28 | Apache Kafka 101 | Confluent Developer | Free | S2 | Beginner | Streaming literacy for the ingestion story. |
+| 29 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure as code ahead of the ECS deploy. |
+| 30 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | After the dbt + Airflow work exists to talk about. |
+| 31 | BigQuery for Data Analysts | Google Cloud | Free | S2 | Intermediate | Awareness only — enough to speak to a GCP stack. |
+| 32 | Snowflake Data Engineering PC | Coursera · Snowflake | Coursera Plus | S2 | Beginner (P) | The one warehouse taken deep, paired with dbt. 🆕 *C70: take the labs on a fresh 30-day trial timed with the first Snowflake build.* |
+| 33 | Google Business Intelligence PC | Coursera · Google | Coursera Plus | S2 · after the dbt path (C71) | Advanced (P) | **The BI layer (C71):** one public Tableau dashboard on the synthetic gold marts, declared as a dbt exposure (Full-Production §5.3). Courses 1–2 fast; course 3 once the gold marts and contracts exist. |
+| 34 | ⏸️ Tableau BI Analyst PC — courses 4, 5, 8 only (fallback) | Coursera · Tableau | Coursera Plus — **CONDITIONAL** | S2 | Intermediate | Only if Google course 3 leaves the dashboard short of Tableau depth (filters and actions, LOD expressions, layout) — the one course that covers the gap (C71). |
+| 35 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine behind the S2 deploy (S3, Glue, ECS); DEA-C01 follows it. |
+| 36 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Straight after the DL.AI Data Engineering coursework; the S3/Glue/Kinesis surface is the deploy target. |
+| 37 | Docker & Kubernetes Masterclass | Coursera · Packt | Coursera Plus | S2 | Intermediate | Production deployment for the ECS/Fargate target. |
+| 38 | Databricks Academy — Data Engineering with Spark | Databricks | Free | S2 | Intermediate | Spark literacy; lakehouse breadth. |
+| 39 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | — | Deferred on purpose — the deciding input is the target employer's stack. |
+| 40 | Retrieval Augmented Generation (RAG) — Production Ready | DeepLearning.AI | Free | S2 | Intermediate | Production RAG for the S3 Analyst — RAG over metric definitions and rule provenance. |
+| 41 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | Intermediate | All three gap-filling courses land here: PII-safe corpora, vector schemas + retrieval governance for the S3 analyst layer, reproducible ML-ready datasets. |
+| 42 | 🔭 Rust for Data Engineering | Coursera · Pragmatic AI Labs | Coursera Plus — **WATCHLIST** | S2 | — | 🔭 Trigger (1) only: a reconciliation rule that cannot be expressed in native Polars (pyo3-polars plugin). |
+| 43 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — agent patterns behind the Analyst's text-to-SQL loop, before any framework. |
+| 44 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
+| 45 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Intermediate | Text-to-SQL / RAG-over-marts exposed as tools. |
+| 46 | Evaluating AI Agents | DeepLearning.AI | Free | S3 | Intermediate | Trajectory tracing for the Analyst — the middle layer of the three-layer eval. |
+| 47 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Intermediate | The HITL pattern behind gated AI corrections. |
+| 48 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | Intermediate | Tracing and evaluation for the analyst layer. |
+| 49 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Intermediate | Regression gates on the NL-query surface. |
+| 50 | AI-103 Learning Path — Foundry & Azure AI Agents | Microsoft Learn | Free | S3 | Intermediate | The path behind the AI-103 exam, which follows it. |
+| 51 | 🎖️ **AI-103** Azure AI Apps & Agents Developer | Microsoft | **$165** ✅ | S3 | — | Code-first Azure/Foundry — the committed Microsoft credential. |
+| 52 | 🎖️ **Databricks GenAI Engineer Associate** | Databricks | **$200** ✅ | S3 | — | Optional; reads as both a GenAI and a DE cert. |
+| 53 | ⏸️ 🎖️ **Anthropic Claude exam — CONDITIONAL** *(CORRECTION 50)* | Anthropic · Pearson VUE | **~$125 each** ⚠️ | S3 | — | **Conditional (C50):** every Claude exam requires Claude Partner Network access — **CCDV-F first**, **CCA-F** after; the free Anthropic Academy certificates are the evidence meanwhile. Kept for: Agentic orchestration source-of-truth. |
+
+> 🆕 **Course map (CORRECTION 73).** Every course in the roadmap is mapped to the projects whose skills it builds; a course missing here is used by another project, not dropped. The master order, the project × course matrix, the items deliberately left unmapped and the row-by-row audit of this re-sync are in [`revisions/C73_COURSE_TAKE_ORDER_MAP.md`](../revisions/C73_COURSE_TAKE_ORDER_MAP.md).
 
 > **🎯 Stage 3 deliverable (CORRECTION 8):** ADR set + C4 diagram + **architecture-defense rehearsal** — present and defend the design against a reviewer, mirroring the FDE panel format.
 
