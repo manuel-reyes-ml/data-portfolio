@@ -7,7 +7,7 @@
 ## "Finance is the substrate; faithfulness measurement is the method — and every trigger decision is tested against history."
 
 **Document Version:** 9.1 (🎯 **STAGE-1 BUILD SHEET** — mirrors the Crucible split (`v3_1_STAGE1` + `v1_0_FULL_PRODUCTION`). Promotes the eval-first slice to AFC's Stage-1 build sheet, aligns it to the roadmap's governing AFC positioning, and folds in the October 2026 production review — dependency reality on Python 3.14, point-in-time provenance, statistical design, CI eval tiering, and a corrected repo layout.)
-**Last Updated:** October 4, 2026 (rev. 6 — CORRECTION 48: ML learning resources)
+**Last Updated:** October 4, 2026 (rev. 6 — CORRECTION 48: ML learning resources) · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — §17 Stage 1 take-order regenerated from the re-synced Full-Production table; additive except the re-synced course table, same version)
 **Status:** ✅ **APPROVED** — October 2, 2026. All decisions D-0 … D-9 locked (§20). Supersedes `AFC_EVAL_FIRST_CORE_SCOPE_v1_3.md` for Stage 1 (D-6). Companion Full-Production scope: `ATTENTION_FLOW_CATALYST_SCOPE_v9_2_FULL_PRODUCTION.md`.
 **Author:** Manuel Reyes
 **Review record:** `AFC_PROJECT_REVIEW_2026-10-02.md` — every change in this sheet traces to a numbered finding there.
@@ -37,6 +37,7 @@
 | **S3** | Applied AI (RAG/agentic + eval) | **GraphRAG financial-KG hybrid** (Neo4j + vector index) + **read-only** agentic research loop; the S1 eval harness becomes the **verifier**; three-layer eval + Phoenix tracing + MCP. |
 
 - **Every project's S2 adds:** ingestion → dbt-tested models (CI-gated) → data contracts → warehouse/lakehouse → Airflow (idempotent) → Docker/ECS → monitoring + written postmortem → semantic/metrics layer.
+- 🆕 **Data placement & warehouse (roadmap v10.0 CORRECTION 70).** The *warehouse/lakehouse* step above is **named per project, not assumed**: only **DataVault** runs a cloud warehouse — **Snowflake**, as a second dbt target for its S2 gold marts beside DuckDB; every other project stays on local **DuckDB / Postgres**, and its ADR says why. Three data classes decide where data lives: **synthetic** → public repo + CI · **licensed / private** (vendor terms forbid redistribution, or the owner's own personal data) → private local store — gitignored or a private repo — never committed or displayed raw · **regulated real** (participant data) → never leaves the employer's environment and never lands in a personal account or warehouse. For LLM routing, licensed and personal data run as `data_class="real"` (CORRECTION 68: Claude API or Azure OpenAI only). **This project:** SEC EDGAR filings are public records (ADR, §5.5) and may ship as fixtures; market price data is licensed → private local DuckDB + Parquet, never committed or redistributed; **no cloud warehouse** — event-study backtests re-read the same data, and local Parquet avoids network time and metered compute at this size. The EDGAR-grounded analyst and its Gemini judge keep their recorded routing (public data, C68); anything that reads aggregates of licensed prices runs as `data_class="real"`.
 - **Every project's S3 adds:** RAG/GraphRAG/agentic layer + three-layer eval (per-query · trajectory · drift vs frozen golden set) + Arize Phoenix + MCP + HITL on irreversible actions. *(AFC has no irreversible actions — it is read-only by construction.)*
 
 **Production standard (non-negotiable, ALL projects) — Stage-1 checklist:**
@@ -586,6 +587,8 @@ A combination is **VALIDATED** only if it survives false-discovery control, is s
 
 ## 12. Project Structure (D-1: single repo)
 
+> 🆕 **Harness lines superseded — roadmap v10.0 CORRECTIONS 67 & 69 (ADR-0010 · ADR-0013), propagated by CORRECTION 70.** `.cursor/` is retired: rule sources live in `.github/docs/prompts/rules/<name>.md` (generated into `.claude/rules/` and the OpenCode agent bodies), command bodies in `.github/docs/prompts/commands/`, plan artifacts in `.github/plans/`; there is no `.cursorignore` and no Cursor hook, and a `.cursor/rules/…` reference anywhere in this document resolves to `.github/docs/prompts/rules/…`. Roles: **Claude Code plans and reviews; OpenCode executes, on code and synthetic data only.** Scaffold the harness from `project-scaffold.md` in `learning_journey`, not from the harness lines below, which are kept as recorded.
+
 ```
 attention-flow-catalyst/
 ├── .github/
@@ -805,24 +808,35 @@ Use the CORRECTION 21 block as written (**Appendix A.1**) (Tier A + `nbstripout`
 
 | # | Course / Certification | Why here |
 |---|---|---|
-| 1 | uv — Python Packaging & Environments | Before the first commit |
-| 2 | Pre-Commit Hooks (Molin series) | Hooks before history |
+| 1 | Python for Everybody Specialization | Language floor — everything below assumes it. |
+| 2 | Mode Analytics SQL Tutorial | SQL over DuckDB — the event study is SQL. |
 | 3 | Introduction to Git and GitHub | Branch → PR → self-review |
-| 4 | Architecture Documentation: C4 + ADR | Before ADRs 0001–0009 |
-| 5 | Building with the Claude API (Anthropic Academy) | Structured outputs for the analyst |
-| 6 | Building & Evaluating Advanced RAG | Faithfulness vocabulary |
-| 7 | **Improving Accuracy of LLM Applications** | **Eval-from-scratch — the premise of this project**; first among the AI courses |
-| 8 | IBM Generative AI Engineering PC | RAG modules; long-running |
-| 9 | Pre-processing Unstructured Data for LLM Apps | Offering-document sections |
-| 10 | Docker for Beginners with Hands-on Labs | Reproducible environment |
-| 11 | 🎖️ AI-901 Azure AI Fundamentals ($99) | Once S1 build work is underway |
-| 12 | ⏸️ AB-620 (conditional) | Not by default |
-| 13 | 🆕 **Machine Learning Specialization (Andrew Ng)** — full specialization *(CORRECTION 48)* | **Courses 1–2 required before week 13** (logistic regression, decision trees, tree ensembles/XGBoost, precision/recall on imbalanced data); start Course 1 in week 7. **Course 3 optional** if time allows. Coursera Plus |
-| 14 | 📗 *Machine Learning for Trading* (Jansen, Packt **3rd ed., 2026**) — **committed buy at Phase 2 entry** *(CORRECTION 51)* | The primary ML-for-trading reference for §7B.5/§7B.9: its leak-proof cross-validation, gradient-boosting and MLOps chapters. Read for methodology; results stay lift over a base rate. Until bought, use the owned **2nd ed.** (ch. 6 purged/embargoed CV · ch. 7 logistic regression · ch. 12 LightGBM + SHAP) — concepts only, implement in this repo's 3.14 stack |
-| 15 | scikit-learn calibration user guide (free docs) *(CORRECTION 48)* | Probability calibration (isotonic / Platt) for §7B.9 — the one ML topic the course and book don't cover |
+| 4 | uv — Python Packaging & Environments | Before the first commit |
+| 5 | Pre-Commit Hooks (Molin series) | Hooks before history |
+| 6 | Architecture Documentation: C4 + ADR | Before ADRs 0001–0009 |
+| 7 | Docker for Beginners with Hands-on Labs | Reproducible environment |
+| 8 | dbt Fundamentals | Modelling the filings lakehouse. |
+| 9 | CS50: Introduction to Computer Science | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
+| 10 | CS50P — Introduction to Programming with Python | Unit tests and debugging — a gate is only as trustworthy as its tests. |
+| 11 | AI Python for Beginners | Python in the context of prompts and API calls — the bridge to SDK work. |
+| 12 | Building with the Claude API (Anthropic Academy) | Structured outputs for the analyst |
+| 13 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | AE depth. |
+| 14 | IBM Generative AI Engineering PC | RAG modules; long-running |
+| 15 | **Improving Accuracy of LLM Applications** | **Eval-from-scratch — the premise of this project** |
+| 16 | Building & Evaluating Advanced RAG | Faithfulness vocabulary |
+| 17 | Pre-processing Unstructured Data for LLM Apps | Offering-document sections |
+| 18 | MITx 6.00.1x — CS & Programming with Python | CS foundations; runs in the background, no project dependency blocks on it. |
+| 19 | Statistics with Python Specialization — Inferential module first | Elective, needed here — Wilson intervals, McNemar, AUROC and Benjamini–Hochberg control. |
+| 20 | 🆕 **Machine Learning Specialization (Andrew Ng)** — full specialization *(CORRECTION 48)* | **Courses 1–2 required before week 13** (logistic regression, decision trees, tree ensembles/XGBoost, precision/recall on imbalanced data); start Course 1 in week 7. **Course 3 optional** if time allows. Coursera Plus |
+| 21 | 📗 *Machine Learning for Trading* (Jansen, Packt **3rd ed., 2026**) — **committed buy at Phase 2 entry** *(CORRECTION 51)* | The primary ML-for-trading reference for §7B.5/§7B.9: its leak-proof cross-validation, gradient-boosting and MLOps chapters. Read for methodology; results stay lift over a base rate. Until bought, use the owned **2nd ed.** (ch. 6 purged/embargoed CV · ch. 7 logistic regression · ch. 12 LightGBM + SHAP) — concepts only, implement in this repo's 3.14 stack |
+| 22 | scikit-learn calibration user guide (free docs) *(CORRECTION 48)* | Probability calibration (isotonic / Platt) for §7B.9 — the one ML topic the course and book don't cover |
+| 23 | 🎖️ AI-901 Azure AI Fundamentals ($99) | Once S1 build work is underway |
+| 24 | ⏸️ AB-620 (conditional) | Not by default |
 | — | *Optional:* Kaggle Learn **Intermediate Machine Learning** (free certificate) | One-day bridge from course theory to pipelines, XGBoost and leakage control |
 
-*Statistics refresh alongside Week 5 (Wilson intervals, McNemar, AUROC): reuse the statistics course already in Crucible's take-order (Statistics with Python, U. Michigan) — no new course added.*
+🆕 *CORRECTION 73: regenerated from the re-synced Full-Production take-order — every row that starts in Stage 1 by the roadmap's timing (the dbt rows by CORRECTION 56), in the same master order. The book and docs rows are this project's reading list and stay here.*
+
+*Statistics refresh alongside Week 5 (Wilson intervals, McNemar, AUROC): reuse the statistics course already in Crucible's take-order (Statistics with Python, U. Michigan) — no new course added.* 🆕 *(CORRECTION 73: Statistics with Python is now in this project's own take-order — row 19 above.)*
 
 ---
 
