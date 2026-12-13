@@ -7,7 +7,7 @@
 ## "Finance is the substrate; faithfulness measurement is the method — and every trigger decision is tested against history."
 
 **Document Version:** 9.1 (🎯 **STAGE-1 BUILD SHEET** — mirrors the Crucible split (`v3_1_STAGE1` + `v1_0_FULL_PRODUCTION`). Promotes the eval-first slice to AFC's Stage-1 build sheet, aligns it to the roadmap's governing AFC positioning, and folds in the October 2026 production review — dependency reality on Python 3.14, point-in-time provenance, statistical design, CI eval tiering, and a corrected repo layout.)
-**Last Updated:** October 4, 2026 (rev. 6 — CORRECTION 48: ML learning resources) · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — §17 Stage 1 take-order regenerated from the re-synced Full-Production table; additive except the re-synced course table, same version)
+**Last Updated:** October 4, 2026 (rev. 6 — CORRECTION 48: ML learning resources) · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — §17 Stage 1 take-order regenerated from the Stage 1 group of the re-synced Full-Production table; additive except the re-synced course table, same version)
 **Status:** ✅ **APPROVED** — October 2, 2026. All decisions D-0 … D-9 locked (§20). Supersedes `AFC_EVAL_FIRST_CORE_SCOPE_v1_3.md` for Stage 1 (D-6). Companion Full-Production scope: `ATTENTION_FLOW_CATALYST_SCOPE_v9_2_FULL_PRODUCTION.md`.
 **Author:** Manuel Reyes
 **Review record:** `AFC_PROJECT_REVIEW_2026-10-02.md` — every change in this sheet traces to a numbered finding there.
@@ -815,28 +815,26 @@ Use the CORRECTION 21 block as written (**Appendix A.1**) (Tier A + `nbstripout`
 | 5 | Pre-Commit Hooks (Molin series) | Hooks before history |
 | 6 | Architecture Documentation: C4 + ADR | Before ADRs 0001–0009 |
 | 7 | Docker for Beginners with Hands-on Labs | Reproducible environment |
-| 8 | dbt Fundamentals | Modelling the filings lakehouse. |
-| 9 | CS50: Introduction to Computer Science | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
-| 10 | CS50P — Introduction to Programming with Python | Unit tests and debugging — a gate is only as trustworthy as its tests. |
-| 11 | AI Python for Beginners | Python in the context of prompts and API calls — the bridge to SDK work. |
-| 12 | Building with the Claude API (Anthropic Academy) | Structured outputs for the analyst |
-| 13 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | AE depth. |
-| 14 | IBM Generative AI Engineering PC | RAG modules; long-running |
-| 15 | **Improving Accuracy of LLM Applications** | **Eval-from-scratch — the premise of this project** |
-| 16 | Building & Evaluating Advanced RAG | Faithfulness vocabulary |
-| 17 | Pre-processing Unstructured Data for LLM Apps | Offering-document sections |
-| 18 | MITx 6.00.1x — CS & Programming with Python | CS foundations; runs in the background, no project dependency blocks on it. |
-| 19 | Statistics with Python Specialization — Inferential module first | Elective, needed here — Wilson intervals, McNemar, AUROC and Benjamini–Hochberg control. |
-| 20 | 🆕 **Machine Learning Specialization (Andrew Ng)** — full specialization *(CORRECTION 48)* | **Courses 1–2 required before week 13** (logistic regression, decision trees, tree ensembles/XGBoost, precision/recall on imbalanced data); start Course 1 in week 7. **Course 3 optional** if time allows. Coursera Plus |
-| 21 | 📗 *Machine Learning for Trading* (Jansen, Packt **3rd ed., 2026**) — **committed buy at Phase 2 entry** *(CORRECTION 51)* | The primary ML-for-trading reference for §7B.5/§7B.9: its leak-proof cross-validation, gradient-boosting and MLOps chapters. Read for methodology; results stay lift over a base rate. Until bought, use the owned **2nd ed.** (ch. 6 purged/embargoed CV · ch. 7 logistic regression · ch. 12 LightGBM + SHAP) — concepts only, implement in this repo's 3.14 stack |
-| 22 | scikit-learn calibration user guide (free docs) *(CORRECTION 48)* | Probability calibration (isotonic / Platt) for §7B.9 — the one ML topic the course and book don't cover |
-| 23 | 🎖️ AI-901 Azure AI Fundamentals ($99) | Once S1 build work is underway |
-| 24 | ⏸️ AB-620 (conditional) | Not by default |
+| 8 | CS50: Introduction to Computer Science | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
+| 9 | CS50P — Introduction to Programming with Python | Unit tests and debugging — a gate is only as trustworthy as its tests. |
+| 10 | AI Python for Beginners | Python in the context of prompts and API calls — the bridge to SDK work. |
+| 11 | Building with the Claude API (Anthropic Academy) | Structured outputs for the analyst |
+| 12 | IBM Generative AI Engineering PC | RAG modules; long-running |
+| 13 | **Improving Accuracy of LLM Applications** | **Eval-from-scratch — the premise of this project** |
+| 14 | Building & Evaluating Advanced RAG | Faithfulness vocabulary |
+| 15 | Pre-processing Unstructured Data for LLM Apps | Offering-document sections |
+| 16 | MITx 6.00.1x — CS & Programming with Python | CS foundations; runs in the background, no project dependency blocks on it. |
+| 17 | Statistics with Python Specialization — Inferential module first | Elective, needed here — Wilson intervals, McNemar, AUROC and Benjamini–Hochberg control. |
+| 18 | 🆕 **Machine Learning Specialization (Andrew Ng)** — full specialization *(CORRECTION 48)* | **Courses 1–2 required before week 13** (logistic regression, decision trees, tree ensembles/XGBoost, precision/recall on imbalanced data); start Course 1 in week 7. **Course 3 optional** if time allows. Coursera Plus |
+| 19 | 📗 *Machine Learning for Trading* (Jansen, Packt **3rd ed., 2026**) — **committed buy at Phase 2 entry** *(CORRECTION 51)* | The primary ML-for-trading reference for §7B.5/§7B.9: its leak-proof cross-validation, gradient-boosting and MLOps chapters. Read for methodology; results stay lift over a base rate. Until bought, use the owned **2nd ed.** (ch. 6 purged/embargoed CV · ch. 7 logistic regression · ch. 12 LightGBM + SHAP) — concepts only, implement in this repo's 3.14 stack |
+| 20 | scikit-learn calibration user guide (free docs) *(CORRECTION 48)* | Probability calibration (isotonic / Platt) for §7B.9 — the one ML topic the course and book don't cover |
+| 21 | 🎖️ AI-901 Azure AI Fundamentals ($99) | Once S1 build work is underway |
+| 22 | ⏸️ AB-620 (conditional) | Not by default |
 | — | *Optional:* Kaggle Learn **Intermediate Machine Learning** (free certificate) | One-day bridge from course theory to pipelines, XGBoost and leakage control |
 
-🆕 *CORRECTION 73: regenerated from the re-synced Full-Production take-order — every row that starts in Stage 1 by the roadmap's timing (the dbt rows by CORRECTION 56), in the same master order. The book and docs rows are this project's reading list and stay here.*
+🆕 *CORRECTION 73: regenerated from the Stage 1 group of the re-synced Full-Production take-order, in the same order (AFC's dbt work stays in S2 — CORRECTION 56). The scikit-learn and Kaggle rows are this project's Stage 1 reading list and stay here.*
 
-*Statistics refresh alongside Week 5 (Wilson intervals, McNemar, AUROC): reuse the statistics course already in Crucible's take-order (Statistics with Python, U. Michigan) — no new course added.* 🆕 *(CORRECTION 73: Statistics with Python is now in this project's own take-order — row 19 above.)*
+*Statistics refresh alongside Week 5 (Wilson intervals, McNemar, AUROC): reuse the statistics course already in Crucible's take-order (Statistics with Python, U. Michigan) — no new course added.* 🆕 *(CORRECTION 73: Statistics with Python is now in this project's own take-order — row 17 above.)*
 
 ---
 
