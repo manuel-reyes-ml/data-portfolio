@@ -4,7 +4,7 @@
 ## "Ask Your Policies" — Natural Language Access to Company Knowledge
 
 **Document Version:** 1.6 (🎯 **v10.0 ALIGNMENT** — Stage-1 foundation of the Applied-AI flagship; 3-stage model, destination Applied AI Engineer → FDE. "Gateway to S3" corrected to "Stage 3" [PROTECT] Prior v1.5 note archived below.)
-**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); Cursor MCP-client mentions annotated; substrate benchmark confirmed under C68; additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order table re-synced (one master easy → advanced order, every roadmap course this project uses, C50/C66 fixes); target-role and ship-then-search gate note; Q1 2027 apply-window mention annotated (C72); additive except the re-synced course table, same version)  
+**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); Cursor MCP-client mentions annotated; substrate benchmark confirmed under C68; additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order re-synced — Stage 1 rows only; the Stage 2–3 rows now live in the Full-Production table; target-role and ship-then-search gate note; Q1 2027 apply-window mention annotated (C72); additive except the re-synced course table, same version)  
 **Status:** 📋 DRAFT — Awaiting Approval  
 **Author:** Manuel Reyes  
 **Strategic Priority:** 🧠 RAG FOUNDATION (Stage 1 of the Applied-AI flagship) — evolves to GraphRAG + agentic + eval/observability in Stage 3.
@@ -1344,9 +1344,11 @@ flowchart LR
 
 ## 📚 Courses & Certifications — take-order table (v10.0 reference)
 
-*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. **One master order, filtered to this project:** stage first (S1 → S2 → S3); inside a stage, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; Pre-processing in S1 per the Build Progression), a stated prerequisite, or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
+*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **Stage 1 rows only — the courses this project's Stage 1 build uses, in take order; take them top to bottom.** The Stage 2 and Stage 3 rows are in the Full-Production scope's take-order table, which continues this numbering. Order inside a stage, the roadmap's master order, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward, a stated prerequisite, a timing ruling (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; AI-901 in plan Weeks 13–14, CORRECTION 58), or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. Certification budget and the full canon: Full-Production scope.*
 
 ### 🎓 Take-order — PolicyPulse (Applied-AI flagship)
+
+#### Stage 1 — Internal AI Builder (Months 1–8) · 23 rows
 
 | # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
 |---|---|---|---|---|---|---|
@@ -1357,61 +1359,24 @@ flowchart LR
 | 5 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Beginner | Hooks before history; `gitleaks` + `nbstripout` make *synthetic-only* mechanical. |
 | 6 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Intermediate | Before the first retrieval-strategy ADR is written. |
 | 7 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Beginner | Containerize the retrieval service. |
-| 8 | dbt Fundamentals | dbt Labs | Free | S2 row 5 · taken in S1, plan Weeks 5–6 (C56) | Beginner | Corpus and eval-result modelling. |
-| 9 | CS50: Introduction to Computer Science | edX · Harvard | Free | S1 | Beginner | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
-| 10 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Testing and debugging discipline. |
-| 11 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | Python for prompts and API calls — the bridge to the RAG SDK work. |
-| 12 | AI Prompting for Everyone | DeepLearning.AI | Free | S1 | Beginner | Flex (C56) — current prompting practice for answer synthesis; low hiring weight. |
-| 13 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The S1 answer surface. |
-| 14 | 30 Days of AI Challenge | Streamlit | Free | S1 | Beginner | Chat-UI patterns for the PolicyPulse front end. |
-| 15 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | The SDK source-of-truth; everything downstream calls through it. |
-| 16 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | Intermediate | *Before* the FastMCP build, so the server is designed rather than discovered. |
-| 17 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | dbt Labs | Free | S2 row 6 · starts plan Week 11 (C56) | Advanced | AE depth. |
-| 18 | IBM Generative AI Engineering PC (16 courses) | Coursera · IBM | Coursera Plus | S1 · starts Month 4 (C56) | Beginner (P) | The S1 spine — RAG, LangChain, fine-tuning, deployment. Long-running; start early. |
-| 19 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | Eval-from-scratch. **Take before building the gate, not after.** |
-| 20 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | S1 | Intermediate | The RAG Triad — the vocabulary the eval gates are written in. |
-| 21 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Short — the 1-hour version of what the IBM AI-Native PC teaches in 24 hours; skim if hours are tight. |
-| 22 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | Intermediate | CS foundations; background track. |
-| 23 | Statistics with Python Specialization — Inferential module first | Coursera · U. Michigan | Coursera Plus | S1 (elective) | Intermediate | Elective, useful here — confidence intervals on the RAG metrics. |
-| 24 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
-| 25 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default** — trigger is a Microsoft-ecosystem specialization. |
-| 26 | SQL for Data Science | Coursera · UC Davis | Coursera Plus | S2 | Beginner | SQL depth for the S2 ticket store and usage marts. |
-| 27 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Intermediate | Metadata and chunk tables live in a real database. |
-| 28 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | Before rebuilding corpus manifests and eval frames. |
-| 29 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Scheduled re-index and eval runs. |
-| 30 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure for the deployed service. |
-| 31 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | After the S2 data work exists. |
-| 32 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine behind S2 (S3 document storage, scheduled re-ingestion); DEA-C01 follows it. |
-| 33 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Deploy-target credential. |
-| 34 | Docker & Kubernetes Masterclass | Coursera · Packt | Coursera Plus | S2 | Intermediate | Production deployment of the RAG service. |
-| 35 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | — | Deferred — decided by the target employer's stack. |
-| 36 | Vector Databases: from Embeddings to Applications | DeepLearning.AI | Free | S2 | Beginner | Short; largely superseded by the IBM AI-Native PC later in S2 — skim if hours are tight. |
-| 37 | Retrieval Augmented Generation (RAG) — Production Ready | DeepLearning.AI | Free | S2 | Intermediate | Production RAG architecture and evaluation — PolicyPulse's core. |
-| 38 | Retrieval Augmented Generation (RAG) — Full Course | Coursera · DeepLearning.AI | Coursera Plus | S2 | Intermediate (P) | The full RAG lifecycle with Phoenix evaluation and observability. |
-| 39 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | Intermediate | **The two that fill PolicyPulse's real gaps:** *Vector DBs & Retrieval DE* (vector schemas + retrieval security/governance — the course behind access-control-aware retrieval, which had none) and *Unstructured Data Engineering* (PII-safe corpus prep, citation-grade chunking). |
-| 40 | Knowledge Graphs for RAG | DeepLearning.AI × Neo4j | Free | S2 | Intermediate | The GraphRAG on-ramp before Neo4j work begins. |
-| 41 | Neo4j GraphAcademy — Knowledge Graphs & GraphRAG | Neo4j | Free | S3 row 13 · pulled to follow KG for RAG | Intermediate | GraphRAG, straight after the KG on-ramp. |
-| 42 | 🎖️ **Neo4j Certified Professional** | Neo4j | **Free** ✅ | S3 · right after GraphAcademy | — | Free — take as soon as GraphAcademy is done. |
-| 43 | TypeScript + MCP Server Sprint — HF MCP Course · Total TypeScript + Zod · MCP TS SDK | Hugging Face + Total TypeScript + MCP docs | Free | S2 | Intermediate | A TypeScript variant of the FastMCP server — the MCP-server keyword in TS. |
-| 44 | Vercel AI SDK — AI last-mile build | Vercel Academy | Free | S2 (inside the sprint's 2 weeks) | Intermediate | The roadmap's build target: a streaming Claude-powered UI over PolicyPulse's retrieval. |
-| 45 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — agent patterns before the evaluator-optimizer graph. |
-| 46 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
-| 47 | Agent Skills with Anthropic | Anthropic Academy | Free | S3 | Beginner | Packaging reusable capability. |
-| 48 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Intermediate | Read → approval-gated write boundary. |
-| 49 | Evaluating AI Agents | DeepLearning.AI | Free | S3 | Intermediate | Evaluators for the retriever → verifier → responder loop. |
-| 50 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Intermediate | Agentic retrieval with a human gate. |
-| 51 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | Intermediate | LangSmith tracing for the eval spine. |
-| 52 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Intermediate | Regression gates as merge conditions. |
-| 53 | Generative AI with Large Language Models | Coursera · AWS + DeepLearning.AI | Coursera Plus | S3 | Intermediate | ML-literacy anchor before the S3 embedding fine-tune. |
-| 54 | HuggingFace LLM Course (formerly the NLP Course) | HuggingFace | Free | S3 | Intermediate | Restored to core in v10.0 — embeddings and tokenization depth. |
-| 55 | Finetuning Large Language Models | DeepLearning.AI | Free | S3 | Intermediate | The S3 HR-domain embedding fine-tune, done once and properly. |
-| 56 | Fast & Efficient LLM Inference with vLLM | DeepLearning.AI | Free | S3 | Advanced | The cost/latency side of the substrate benchmark (C68: allowed on the synthetic corpus). |
-| 57 | AI-103 Learning Path — Foundry & Azure AI Agents | Microsoft Learn | Free | S3 | Intermediate | Free path backing the AI-103 exam. |
-| 58 | 🎖️ **AI-103** Azure AI Apps & Agents Developer | Microsoft | **$165** ✅ | S3 | — | Code-first Azure/Foundry. |
-| 59 | NVIDIA DLI: Building RAG Agents with LLMs | NVIDIA | Free | S3 | Intermediate | RAG agents; doubles as PolicyPulse evidence. |
-| 60 | 🎖️ **NVIDIA NCA-GENL** | NVIDIA | **$125** ✅ | S3 | — | GenAI credential. |
-| 61 | 🎖️ **Databricks GenAI Engineer Associate** | Databricks | **$200** ✅ | S3 | — | Optional. |
-| 62 | ⏸️ 🎖️ **Anthropic Claude exam — CONDITIONAL** *(CORRECTION 50)* | Anthropic · Pearson VUE | **~$125 each** ⚠️ | S3 | — | **Conditional (C50):** every Claude exam requires Claude Partner Network access — **CCDV-F first**, **CCA-F** after; the free Anthropic Academy certificates are the evidence meanwhile. Kept for: Primary-SDK source-of-truth. |
+| 8 | CS50: Introduction to Computer Science | edX · Harvard | Free | S1 | Beginner | CS fundamentals (algorithms, data structures) and OMSCS admission evidence; runs in the background. |
+| 9 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Testing and debugging discipline. |
+| 10 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | Python for prompts and API calls — the bridge to the RAG SDK work. |
+| 11 | AI Prompting for Everyone | DeepLearning.AI | Free | S1 | Beginner | Flex (C56) — current prompting practice for answer synthesis; low hiring weight. |
+| 12 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The S1 answer surface. |
+| 13 | 30 Days of AI Challenge | Streamlit | Free | S1 | Beginner | Chat-UI patterns for the PolicyPulse front end. |
+| 14 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | The SDK source-of-truth; everything downstream calls through it. |
+| 15 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | Intermediate | *Before* the FastMCP build, so the server is designed rather than discovered. |
+| 16 | IBM Generative AI Engineering PC (16 courses) | Coursera · IBM | Coursera Plus | S1 · starts Month 4 (C56) | Beginner (P) | The S1 spine — RAG, LangChain, fine-tuning, deployment. Long-running; start early. |
+| 17 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | Eval-from-scratch. **Take before building the gate, not after.** |
+| 18 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | S1 | Intermediate | The RAG Triad — the vocabulary the eval gates are written in. |
+| 19 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Short — the 1-hour version of what the IBM AI-Native PC teaches in 24 hours; skim if hours are tight. |
+| 20 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | Intermediate | CS foundations; background track. |
+| 21 | Statistics with Python Specialization — Inferential module first | Coursera · U. Michigan | Coursera Plus | S1 (elective) | Intermediate | Elective, useful here — confidence intervals on the RAG metrics. |
+| 22 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
+| 23 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default** — trigger is a Microsoft-ecosystem specialization. |
+
+> 🆕 **Stage 2 and Stage 3 (CORRECTION 73):** rows 24–62 (39 more) are in the Full-Production scope's take-order table, grouped by stage and numbered on from here.
 
 > 🆕 **Course map (CORRECTION 73).** Every course in the roadmap is mapped to the projects whose skills it builds; a course missing here is used by another project, not dropped. The master order, the project × course matrix, the items deliberately left unmapped and the row-by-row audit of this re-sync are in [`revisions/C73_COURSE_TAKE_ORDER_MAP.md`](../revisions/C73_COURSE_TAKE_ORDER_MAP.md).
 
