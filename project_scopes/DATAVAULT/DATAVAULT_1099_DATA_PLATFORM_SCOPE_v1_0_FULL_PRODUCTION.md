@@ -8,7 +8,7 @@
 **Document Version:** 1.0 (new — created under roadmap v10.0. Absorbs the retired standalone "DataVault Analyst" as the **Stage-3 Applied-AI layer**.)
 **Status:** 📋 DRAFT — v10.0-aligned. S2–S3 layers build progressively; nothing here is speculative beyond the earned-overlay rule.
 **Last aligned:** v10.0 (2026 Market Realignment).
-**Last Updated:** August 10, 2026 (CORRECTION 26 propagation). · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — §9.1 trigger (c) recorded as fired; new §9.2 Snowflake second target & cost guardrails; local-model routing annotated (C68); harness sentence annotated (C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order table re-synced (one master easy → advanced order, every roadmap course this project uses, C50/C66 fixes); new §5.3 BI layer and its stack/skills rows (C71); target-role and ship-then-search gate note (C72); additive except the re-synced course table, same version)
+**Last Updated:** August 10, 2026 (CORRECTION 26 propagation). · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — §9.1 trigger (c) recorded as fired; new §9.2 Snowflake second target & cost guardrails; local-model routing annotated (C68); harness sentence annotated (C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order re-synced and grouped by stage (every roadmap course this project uses, easy → advanced inside each stage, C50/C66 fixes); new §5.3 BI layer and its stack/skills rows (C71); target-role and ship-then-search gate note (C72); additive except the re-synced course table, same version)
 
 ---
 
@@ -579,9 +579,13 @@ datavault-1099-platform/
 
 ## 📚 Courses & Certifications — take-order table (v10.0 reference)
 
-*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. **One master order, filtered to this project:** stage first (S1 → S2 → S3); inside a stage, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; Pre-processing in S1 per the Build Progression), a stated prerequisite, or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
+*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **Every course this project uses, grouped by the stage in which the project uses it — take them top to bottom.** Numbering is continuous across the stages. A course the roadmap schedules earlier for another project sits in the stage where this project first uses it, and its Stage cell says so (dbt, for example, is taken in Stage 1 for DataVault and used by most projects in Stage 2). **The Stage 1 build sheet carries the Stage 1 rows only.** Order inside a stage, the roadmap's master order, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward, a stated prerequisite, a timing ruling (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; AI-901 in plan Weeks 13–14, CORRECTION 58), or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
 
 ### 🎓 Take-order — the 1099 / DataVault DE-AE flagship
+
+🆕 **Courses per stage (CORRECTION 73):** Stage 1: **18** · Stage 2: **23** · Stage 3: **12** — **53 rows** in all (courses, certifications). The Stage 1 build sheet carries rows 1–18 only.
+
+#### Stage 1 — Internal AI Builder (Months 1–8) · 18 rows
 
 | # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
 |---|---|---|---|---|---|---|
@@ -598,37 +602,47 @@ datavault-1099-platform/
 | 11 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | LLM basics ahead of the S1 exception-explanation layer. |
 | 12 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | Thin review surface for reconciliation exceptions. |
 | 13 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | Structured outputs — the exception explainer must return typed objects, not prose. |
-| 14 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | Intermediate | Primer before MCP — Advanced; the S3 Analyst exposes its tools through MCP. |
-| 15 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | dbt Labs | Free | S2 row 6 · starts plan Week 11 (C56) | Advanced | After Fundamentals — the Analytics-Engineer differentiator. |
-| 16 | ⏸️ **dbt Analytics Engineering** | dbt Labs | ~$200 — **CONDITIONAL** | S2 · conditional (C37) | — | Only if the apply-list names it; the tested dbt project is the real signal. 🆕 *C66: ~$200 stands — no individual voucher route.* |
-| 17 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | Eval from scratch for the S1 exception explainer's gate; revisited at depth once the S3 Analyst has a real eval set. |
-| 18 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | S1 | Intermediate | RAG Triad vocabulary for the S3 Analyst's grounding over metric definitions. |
-| 19 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Exception-document parsing. |
-| 20 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | Intermediate | CS foundations; runs in the background, no dependency blocks on it. |
-| 21 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Cheapest committed exam; take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
-| 22 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Do not take by default.** Single trigger: a deliberate Microsoft-ecosystem specialization. |
-| 23 | Data Engineering Foundations Specialization | Coursera · IBM | Coursera Plus | S2 | Beginner | Opens S2 — the DE lifecycle vocabulary the platform is built on. |
-| 24 | SQL for Data Science | Coursera · UC Davis | Coursera Plus | S2 | Beginner | Advanced SQL before the reconciliation rules deepen in dbt. |
-| 25 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Intermediate | Warehouse modelling and query plans under the dbt models. |
-| 26 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | **The course behind the S2 optional engine upgrade.** Take before touching ingestion. |
-| 27 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Orchestration once there are tested models worth scheduling. |
-| 28 | Apache Kafka 101 | Confluent Developer | Free | S2 | Beginner | Streaming literacy for the ingestion story. |
-| 29 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure as code ahead of the ECS deploy. |
-| 30 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | After the dbt + Airflow work exists to talk about. |
-| 31 | BigQuery for Data Analysts | Google Cloud | Free | S2 | Intermediate | Awareness only — enough to speak to a GCP stack. |
-| 32 | Snowflake Data Engineering PC | Coursera · Snowflake | Coursera Plus | S2 | Beginner (P) | The one warehouse taken deep, paired with dbt. 🆕 *C70: take the labs on a fresh 30-day trial timed with the first Snowflake build (§9.2).* |
-| 33 | Google Business Intelligence PC | Coursera · Google | Coursera Plus | S2 · after the dbt path (C71) | Advanced (P) | **The BI layer (C71):** one public Tableau dashboard on the synthetic gold marts, declared as a dbt exposure (§5.3). Courses 1–2 fast; course 3 once the gold marts and contracts exist. |
-| 34 | ⏸️ Tableau BI Analyst PC — courses 4, 5, 8 only (fallback) | Coursera · Tableau | Coursera Plus — **CONDITIONAL** | S2 | Intermediate | Only if Google course 3 leaves the dashboard short of Tableau depth (filters and actions, LOD expressions, layout) — the one course that covers the gap (C71). |
-| 35 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine behind the S2 deploy (S3, Glue, ECS); DEA-C01 follows it. |
-| 36 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Straight after the DL.AI Data Engineering coursework; the S3/Glue/Kinesis surface is the deploy target. |
-| 37 | Docker & Kubernetes Masterclass | Coursera · Packt | Coursera Plus | S2 | Intermediate | Production deployment for the ECS/Fargate target. |
-| 38 | Databricks Academy — Data Engineering with Spark | Databricks | Free | S2 | Intermediate | Spark literacy; lakehouse breadth. |
-| 39 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | — | Deferred on purpose — the deciding input is the target employer's stack. |
-| 40 | Retrieval Augmented Generation (RAG) — Production Ready | DeepLearning.AI | Free | S2 | Intermediate | Production RAG for the S3 Analyst — RAG over metric definitions and rule provenance. |
-| 41 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | Intermediate | All three gap-filling courses land here: PII-safe corpora, vector schemas + retrieval governance for the S3 analyst layer, reproducible ML-ready datasets. |
-| 42 | 🔭 Rust for Data Engineering | Coursera · Pragmatic AI Labs | Coursera Plus — **WATCHLIST** | S2 | — | 🔭 Trigger (1) only: a reconciliation rule that cannot be expressed in native Polars (pyo3-polars plugin). |
-| 43 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — agent patterns behind the Analyst's text-to-SQL loop, before any framework. |
-| 44 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
+| 14 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | dbt Labs | Free | S2 row 6 · starts plan Week 11 (C56) | Advanced | After Fundamentals — the Analytics-Engineer differentiator. |
+| 15 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | Eval from scratch for the S1 exception explainer's gate; revisited at depth once the S3 Analyst has a real eval set. |
+| 16 | MITx 6.00.1x — CS & Programming with Python | edX · MIT | Free (audit) | S1 | Intermediate | CS foundations; runs in the background, no dependency blocks on it. |
+| 17 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Cheapest committed exam; take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
+| 18 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Do not take by default.** Single trigger: a deliberate Microsoft-ecosystem specialization. |
+
+#### Stage 2 — Analytics / Data Engineer (Months 9–20) · 23 rows
+
+| # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
+|---|---|---|---|---|---|---|
+| 19 | Data Engineering Foundations Specialization | Coursera · IBM | Coursera Plus | S2 | Beginner | Opens S2 — the DE lifecycle vocabulary the platform is built on. |
+| 20 | SQL for Data Science | Coursera · UC Davis | Coursera Plus | S2 | Beginner | Advanced SQL before the reconciliation rules deepen in dbt. |
+| 21 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Intermediate | Warehouse modelling and query plans under the dbt models. |
+| 22 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | **The course behind the S2 optional engine upgrade.** Take before touching ingestion. |
+| 23 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Orchestration once there are tested models worth scheduling. |
+| 24 | Apache Kafka 101 | Confluent Developer | Free | S2 | Beginner | Streaming literacy for the ingestion story. |
+| 25 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure as code ahead of the ECS deploy. |
+| 26 | ⏸️ **dbt Analytics Engineering** | dbt Labs | ~$200 — **CONDITIONAL** | S2 · conditional (C37) | — | Only if the apply-list names it; the tested dbt project is the real signal. 🆕 *C66: ~$200 stands — no individual voucher route.* |
+| 27 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | After the dbt + Airflow work exists to talk about. |
+| 28 | BigQuery for Data Analysts | Google Cloud | Free | S2 | Intermediate | Awareness only — enough to speak to a GCP stack. |
+| 29 | Snowflake Data Engineering PC | Coursera · Snowflake | Coursera Plus | S2 | Beginner (P) | The one warehouse taken deep, paired with dbt. 🆕 *C70: take the labs on a fresh 30-day trial timed with the first Snowflake build (§9.2).* |
+| 30 | Google Business Intelligence PC | Coursera · Google | Coursera Plus | S2 · after the dbt path (C71) | Advanced (P) | **The BI layer (C71):** one public Tableau dashboard on the synthetic gold marts, declared as a dbt exposure (§5.3). Courses 1–2 fast; course 3 once the gold marts and contracts exist. |
+| 31 | ⏸️ Tableau BI Analyst PC — courses 4, 5, 8 only (fallback) | Coursera · Tableau | Coursera Plus — **CONDITIONAL** | S2 | Intermediate | Only if Google course 3 leaves the dashboard short of Tableau depth (filters and actions, LOD expressions, layout) — the one course that covers the gap (C71). |
+| 32 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine behind the S2 deploy (S3, Glue, ECS); DEA-C01 follows it. |
+| 33 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Straight after the DL.AI Data Engineering coursework; the S3/Glue/Kinesis surface is the deploy target. |
+| 34 | Docker & Kubernetes Masterclass | Coursera · Packt | Coursera Plus | S2 | Intermediate | Production deployment for the ECS/Fargate target. |
+| 35 | Databricks Academy — Data Engineering with Spark | Databricks | Free | S2 | Intermediate | Spark literacy; lakehouse breadth. |
+| 36 | ⏸️ Lakehouse slot — **take exactly ONE**: DP-750 / SnowPro Core / Databricks DE | Microsoft / Snowflake / Databricks | $165–200 — **CONDITIONAL** | S2 | — | Deferred on purpose — the deciding input is the target employer's stack. |
+| 37 | Building & Evaluating Advanced RAG | DeepLearning.AI | Free | Roadmap S1 · used here from S2 (prep for the S3 Analyst) | Intermediate | RAG Triad vocabulary for the S3 Analyst's grounding over metric definitions. |
+| 38 | Retrieval Augmented Generation (RAG) — Production Ready | DeepLearning.AI | Free | S2 | Intermediate | Production RAG for the S3 Analyst — RAG over metric definitions and rule provenance. |
+| 39 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | Roadmap S1 (Build Progression) · used here from S2 | Intermediate | Exception-document parsing. |
+| 40 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | Intermediate | All three gap-filling courses land here: PII-safe corpora, vector schemas + retrieval governance for the S3 analyst layer, reproducible ML-ready datasets. |
+| 41 | 🔭 Rust for Data Engineering | Coursera · Pragmatic AI Labs | Coursera Plus — **WATCHLIST** | S2 | — | 🔭 Trigger (1) only: a reconciliation rule that cannot be expressed in native Polars (pyo3-polars plugin). |
+
+#### Stage 3 — Applied AI Engineer → FDE track (Months 21–32) · 12 rows
+
+| # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
+|---|---|---|---|---|---|---|
+| 42 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — agent patterns behind the Analyst's text-to-SQL loop, before any framework. |
+| 43 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
+| 44 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | Roadmap S1 · used here in S3 | Intermediate | Primer before MCP — Advanced; the S3 Analyst exposes its tools through MCP. |
 | 45 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Intermediate | Text-to-SQL / RAG-over-marts exposed as tools. |
 | 46 | Evaluating AI Agents | DeepLearning.AI | Free | S3 | Intermediate | Trajectory tracing for the Analyst — the middle layer of the three-layer eval. |
 | 47 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Intermediate | The HITL pattern behind gated AI corrections. |
