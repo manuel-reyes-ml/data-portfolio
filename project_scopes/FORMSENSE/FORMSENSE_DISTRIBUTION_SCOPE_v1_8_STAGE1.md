@@ -4,7 +4,7 @@
 ## "From Paper to Processing" — Intelligent Document Extraction with Automated Escalation
 
 **Document Version:** 1.8 (🎯 **v10.0 ALIGNMENT** — Stage-1 foundation of the (Supporting) FormSense project; 3-stage model; destination Applied AI Engineer → FDE. Prior v1.6/1.7 note archived below.)
-**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order table re-synced (one master easy → advanced order, every roadmap course this project uses, C50/C66 fixes); additive except the re-synced course table, same version)  
+**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order re-synced — Stage 1 rows only; the Stage 2–3 rows now live in the Full-Production table; additive except the re-synced course table, same version)  
 **Status:** 📋 DRAFT — Awaiting Approval  
 **Author:** Manuel Reyes  
 **Strategic Priority:** 📄 DOCUMENT INTELLIGENCE — Multimodal AI for Financial Services Operations
@@ -1356,9 +1356,11 @@ flowchart LR
 
 ## 📚 Courses & Certifications — take-order table (v10.0 reference)
 
-*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. **One master order, filtered to this project:** stage first (S1 → S2 → S3); inside a stage, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; Pre-processing in S1 per the Build Progression), a stated prerequisite, or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
+*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **Stage 1 rows only — the courses this project's Stage 1 build uses, in take order; take them top to bottom.** The Stage 2 and Stage 3 rows are in the Full-Production scope's take-order table, which continues this numbering. Order inside a stage, the roadmap's master order, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward, a stated prerequisite, a timing ruling (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; AI-901 in plan Weeks 13–14, CORRECTION 58), or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. Certification budget and the full canon: Full-Production scope.*
 
 ### 🎓 Take-order — FormSense (document AI, supporting)
+
+#### Stage 1 — Internal AI Builder (Months 1–8) · 18 rows
 
 | # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
 |---|---|---|---|---|---|---|
@@ -1369,43 +1371,19 @@ flowchart LR
 | 5 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Beginner | Hooks before history — synthetic-only is enforced here. |
 | 6 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Intermediate | Before the schema-contract ADR. |
 | 7 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Beginner | Containerize the extraction service. |
-| 8 | dbt Fundamentals | dbt Labs | Free | S2 row 5 · taken in S1, plan Weeks 5–6 (C56) | Beginner | Extraction-result modelling. |
-| 9 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Unit tests and debugging — a gate is only as trustworthy as its tests. |
-| 10 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | LLM basics. |
-| 11 | AI Prompting for Everyone | DeepLearning.AI | Free | S1 | Beginner | Flex (C56) — prompt patterns for extraction; low hiring weight. |
-| 12 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The review surface. |
-| 13 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | **Structured outputs + multimodal** — the frozen Pydantic contract depends on it. |
-| 14 | MCP: Build Rich-Context AI Apps — primer | DeepLearning.AI / Anthropic Academy | Free | S1 | Intermediate | Before any MCP action tools are designed. |
-| 15 | dbt Certified Developer Path 🆕 *(CORRECTION 66 — was “dbt Advanced Learning Paths”; same courses)* | dbt Labs | Free | S2 row 6 · starts plan Week 11 (C56) | Advanced | AE depth. |
-| 16 | IBM Generative AI Engineering PC (16 courses) | Coursera · IBM | Coursera Plus | S1 · starts Month 4 (C56) | Beginner (P) | The Stage 1 spine — multimodal and structured-output modules. |
-| 17 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | GEval schema adherence — the extraction gate. |
-| 18 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Document pre-processing. |
-| 19 | Document AI: From OCR to Agentic Doc Extraction | DeepLearning.AI | Free | S3 row 8 · pulled into S1 (FormSense's formal backbone) | Intermediate | **The finance-critical core course for this project.** Take early, not late. |
-| 20 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
-| 21 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default.** |
-| 22 | SQL for Data Science | Coursera · UC Davis | Coursera Plus | S2 | Beginner | SQL depth for the doc-ops pipeline. |
-| 23 | PostgreSQL for Everybody + use-the-index-luke.com | Coursera · U. Michigan + web | Free (audit) | S2 | Intermediate | Relational depth for the doc-ops store. |
-| 24 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | Before rebuilding extraction-result and reconciliation frames. |
-| 25 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Scheduled batch extraction. |
-| 26 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure; AWS SQS/batch patterns absorbed via DEA-C01 prep. |
-| 27 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | After the S2 work exists. |
-| 28 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine; DEA-C01 follows it. |
-| 29 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Deploy-target credential. |
-| 30 | Vector Databases: from Embeddings to Applications | DeepLearning.AI | Free | S2 | Beginner | Embeddings for the S3 Form-History RAG. |
-| 31 | 🆕 IBM AI-Native Data Engineering PC | Coursera · IBM (CORRECTION 43) | Coursera Plus | S2 | Intermediate | ***Unstructured Data Engineering for AI*** — OCR-aware processing, **PII-safe corpus preparation**, chunking/metadata for citation. The depth behind FormSense's synthetic-corpus discipline; prior coverage was a 1-hour short. |
-| 32 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — the agentic *workflow* vocabulary (Anthropic taxonomy). |
-| 33 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
-| 34 | Agent Skills with Anthropic | Anthropic Academy | Free | S3 | Beginner | Reusable extraction capability. |
-| 35 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Intermediate | Action tools with an approval boundary. |
-| 36 | Evaluating AI Agents | DeepLearning.AI | Free | S3 | Intermediate | Evaluators for the routing workflow. |
-| 37 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Intermediate | Agentic routing with a human gate. |
-| 38 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | Intermediate | Tracing and evaluation. |
-| 39 | Document AI: From OCR to Agentic Doc Extraction | DeepLearning.AI | Free | S3 (revisit) | Intermediate | Revisited at depth for the S3 agentic extraction loop. |
-| 40 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Intermediate | GEval schema-adherence gates as merge conditions. |
-| 41 | AI-103 Learning Path — Foundry & Azure AI Agents | Microsoft Learn | Free | S3 | Intermediate | The learning path behind the committed AI-103 exam (~60–80 h). |
-| 42 | 🎖️ **AI-103** Azure AI Apps & Agents Developer | Microsoft | **$165** ✅ | S3 | — | Code-first Azure/Foundry. |
-| 43 | 🎖️ **Databricks GenAI Engineer Associate** | Databricks | **$200** ✅ | S3 | — | Optional. |
-| 44 | ⏸️ 🎖️ **Anthropic Claude exam — CONDITIONAL** *(CORRECTION 50)* | Anthropic · Pearson VUE | **~$125 each** ⚠️ | S3 | — | **Conditional (C50):** every Claude exam requires Claude Partner Network access — **CCDV-F first**, **CCA-F** after; the free Anthropic Academy certificates are the evidence meanwhile. Kept for: Agentic orchestration / MCP source-of-truth. |
+| 8 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Unit tests and debugging — a gate is only as trustworthy as its tests. |
+| 9 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | LLM basics. |
+| 10 | AI Prompting for Everyone | DeepLearning.AI | Free | S1 | Beginner | Flex (C56) — prompt patterns for extraction; low hiring weight. |
+| 11 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The review surface. |
+| 12 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | **Structured outputs + multimodal** — the frozen Pydantic contract depends on it. |
+| 13 | IBM Generative AI Engineering PC (16 courses) | Coursera · IBM | Coursera Plus | S1 · starts Month 4 (C56) | Beginner (P) | The Stage 1 spine — multimodal and structured-output modules. |
+| 14 | Improving Accuracy of LLM Applications | DeepLearning.AI | Free | S1 | Intermediate | GEval schema adherence — the extraction gate. |
+| 15 | Pre-processing Unstructured Data for LLM Apps | DeepLearning.AI | Free | S2 row 13 · taken in S1 (Build Progression) | Intermediate | Document pre-processing. |
+| 16 | Document AI: From OCR to Agentic Doc Extraction | DeepLearning.AI | Free | S3 row 8 · pulled into S1 (FormSense's formal backbone) | Intermediate | **The finance-critical core course for this project.** Take early, not late. |
+| 17 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Take once S1 build work is underway. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
+| 18 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default.** |
+
+> 🆕 **Stage 2 and Stage 3 (CORRECTION 73):** rows 19–44 (26 more) are in the Full-Production scope's take-order table, grouped by stage and numbered on from here.
 
 > 🆕 **Course map (CORRECTION 73).** Every course in the roadmap is mapped to the projects whose skills it builds; a course missing here is used by another project, not dropped. The master order, the project × course matrix, the items deliberately left unmapped and the row-by-row audit of this re-sync are in [`revisions/C73_COURSE_TAKE_ORDER_MAP.md`](../revisions/C73_COURSE_TAKE_ORDER_MAP.md).
 
