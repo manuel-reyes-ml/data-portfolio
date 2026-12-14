@@ -4,7 +4,7 @@
 ## "Spend Less, Watch More" — Intelligent Subscription Optimization Dashboard
 
 **Document Version:** 1.6 (🎯 **v10.0 ALIGNMENT** — Stage-1 foundation; Supporting/backlog; 3-stage model; destination Applied AI Engineer → FDE. Prior v1.5 note archived below.)
-**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); local-model routing annotated (C68); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order table re-synced (one master easy → advanced order, every roadmap course this project uses, C50/C66 fixes); additive except the re-synced course table, same version)  
+**Last Updated:** August 10, 2026 · 🆕 December 9, 2026 (roadmap v10.0 **CORRECTION 70** — data placement & warehouse ruling; harness note on the project tree (C67/C69); local-model routing annotated (C68); additive, same version) · 🆕 December 13, 2026 (roadmap v10.0 **CORRECTION 73** — course take-order re-synced — Stage 1 rows only; the Stage 2–3 rows now live in the Full-Production table; additive except the re-synced course table, same version)  
 **Status:** 📋 DRAFT — Awaiting Approval  
 **Author:** Manuel Reyes  
 **Stage:** 1 (Foundation) — evolves S1 → S2 → S3 within the v10.0 3-stage model.
@@ -1027,9 +1027,11 @@ flowchart LR
 
 ## 📚 Courses & Certifications — take-order table (v10.0 reference)
 
-*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **The table is ordered: take them top to bottom.** Numbering is continuous across all three stages — #1 is the next thing to start, not the first item of an unordered list. **One master order, filtered to this project:** stage first (S1 → S2 → S3); inside a stage, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; Pre-processing in S1 per the Build Progression), a stated prerequisite, or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. **All certifications are self-funded — seven committed ≈ $904** (the Claude exam moved to conditional — CORRECTION 50; was eight ≈ $1,029); ceiling ≈ $1,594 with one Claude exam, ≈ $1,719 with both. The shipped production-grade project is the primary hiring signal — certs are tiebreakers.*
+*Synced to roadmap **v10.0** (through CORRECTION 72) — 🆕 **re-synced by CORRECTION 73** (13 Dec 2026). **Stage 1 rows only — the courses this project's Stage 1 build uses, in take order; take them top to bottom.** The Stage 2 and Stage 3 rows are in the Full-Production scope's take-order table, which continues this numbering. Order inside a stage, the roadmap's master order, beginner before intermediate before advanced, except where the roadmap already rules otherwise — a pull-forward, a stated prerequisite, a timing ruling (dbt Fundamentals in plan Weeks 5–6 and the dbt Certified Developer Path from Week 11, CORRECTION 56; AI-901 in plan Weeks 13–14, CORRECTION 58), or an exam placed straight after the course that prepares it. **Level** is the provider's own label where marked (P), otherwise inferred from prerequisites and content; exams and books carry none. Progress lives in the roadmap's done-cells and is not copied here, so this table cannot drift from it. Names match the roadmap's stage tables. 🎖️ = committed certification; ⏸️ = conditional, taken only on a named trigger and **never stacked**; 🔭 = watchlist, 0 hours. Certification budget and the full canon: Full-Production scope.*
 
 ### 🎓 Take-order — StreamSmart (consumer AI, backlog)
+
+#### Stage 1 — Internal AI Builder (Months 1–8) · 14 rows
 
 | # | Course / Certification | Source | Cost | Stage | Level | Why here, in this position |
 |---|---|---|---|---|---|---|
@@ -1040,32 +1042,15 @@ flowchart LR
 | 5 | Pre-Commit Hooks — Molin four-part series | Blog series | Free | S1 | Beginner | Hooks before history. |
 | 6 | Architecture Documentation: C4 + ADR | c4model.com + AWS Prescriptive Guidance | Free | S1 | Intermediate | Before the first architecture decision, so ADR-0001 is written properly rather than back-filled. |
 | 7 | Docker for Beginners with Hands-on Labs | KodeKloud | Free | S1 | Beginner | Containerize. |
-| 8 | dbt Fundamentals | dbt Labs | Free | S2 row 5 · taken in S1, plan Weeks 5–6 (C56) | Beginner | Cost-optimization marts. |
-| 9 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Unit tests and debugging — a gate is only as trustworthy as its tests. |
-| 10 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | Python for prompts and API calls — the bridge to the advisor. |
-| 11 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The app surface. |
-| 12 | 30 Days of AI Challenge | Streamlit | Free | S1 | Beginner | Chat UI for the advisory dashboard. |
-| 13 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | Structured outputs for the recommendation surface. |
-| 14 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Shared with the lead projects; nothing StreamSmart-specific. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
-| 15 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default.** |
-| 16 | ⚡ Dataframe Engine Boundary — Polars-first pipelines | Polars User Guide (roadmap S2 row 6.5) | Free | S2 | Intermediate | Metric computation. ⚠️ **Honest framing: a consistency decision, not a performance one** — the dataset is small; the point is one engine policy across every repo. |
-| 17 | Astronomer Academy — Airflow 101 + DAG Authoring | Astronomer | Free | S2 | Intermediate | Scheduled content/pricing ingestion. |
-| 18 | Apache Kafka 101 | Confluent Developer | Free | S2 | Beginner | API/content ingestion patterns. |
-| 19 | Terraform Fundamentals | HashiCorp Developer | Free | S2 | Beginner | Infrastructure. |
-| 20 | 🎖️ **DP-700** Fabric Data Engineer | Microsoft | **$165** ✅ | S2 | — | Shared committed cert; carries over. |
-| 21 | DeepLearning.AI Data Engineering PC (with AWS) | Coursera · DeepLearning.AI + AWS | Coursera Plus | S2 | Intermediate (P) | The AWS DE spine; DEA-C01 follows it. |
-| 22 | 🎖️ **AWS DEA-C01** Data Engineer Associate | AWS | **$150** ✅ | S2 | — | Shared committed cert; carries over. |
-| 23 | Docker & Kubernetes Masterclass | Coursera · Packt | Coursera Plus | S2 | Intermediate | Event-driven microservices in the Full-Production design. |
-| 24 | TypeScript + MCP Server Sprint — HF MCP Course · Total TypeScript + Zod · MCP TS SDK | Hugging Face + Total TypeScript + MCP docs | Free | S2 | Intermediate | MCP tool servers (Watchmode) in TypeScript, next to the React + TypeScript front end. |
-| 25 | Vercel AI SDK — AI last-mile build | Vercel Academy | Free | S2 (inside the sprint's 2 weeks) | Intermediate | Reused for the React + TypeScript web front end — no second TypeScript course. |
-| 26 | Agentic AI (Andrew Ng) | DeepLearning.AI | Free | S3 | Intermediate | Opens S3 — agent patterns before the multi-agent design. |
-| 27 | Claude Code: A Highly Agentic Coding Assistant | DeepLearning.AI · Anthropic Academy (Claude Code in Action) | Free | S3 | Beginner | The planner/reviewer harness this portfolio is built with, used properly — context management, MCP, parallel instances, diff review before merge. |
-| 28 | MCP — Advanced Topics (full) | Anthropic Academy | Free | S3 | Intermediate | MCP tool servers for the advisor's agents. |
-| 29 | AI Agents in LangGraph | DeepLearning.AI | Free | S3 | Intermediate | Agentic rotation with mandatory HITL. |
-| 30 | LangChain Academy (LangGraph + LangSmith) | LangChain | Free | S3 | Intermediate | Tracing. |
-| 31 | Long-Term Agentic Memory with LangGraph | DeepLearning.AI | Free | S3 | Advanced | LangMem's semantic, episodic and procedural memory — the Full-Production design uses it directly. |
-| 32 | Automated Testing for LLMOps | DeepLearning.AI | Free | S3 | Intermediate | LLM-as-judge eval gate. |
-| 33 | ⏸️ 🎖️ **Anthropic Claude exam — CONDITIONAL** *(CORRECTION 50)* | Anthropic · Pearson VUE | **~$125 each** ⚠️ | S3 | — | **Conditional (C50):** every Claude exam requires Claude Partner Network access — **CCDV-F first**, **CCA-F** after; the free Anthropic Academy certificates are the evidence meanwhile. Kept for: Optional; shared — not required for a backlog project. |
+| 8 | CS50P — Introduction to Programming with Python | HarvardX | Free | S1 | Beginner | Unit tests and debugging — a gate is only as trustworthy as its tests. |
+| 9 | AI Python for Beginners | DeepLearning.AI | Free | S1 | Beginner | Python for prompts and API calls — the bridge to the advisor. |
+| 10 | 30 Days of Streamlit | Streamlit | Free | S1 | Beginner | The app surface. |
+| 11 | 30 Days of AI Challenge | Streamlit | Free | S1 | Beginner | Chat UI for the advisory dashboard. |
+| 12 | Building with the Claude API | Anthropic Academy | Free | S1 | Intermediate | Structured outputs for the recommendation surface. |
+| 13 | 🎖️ **AI-901** Azure AI Fundamentals | Microsoft · Pearson VUE | **$99** ✅ | S1 · Q2, plan Weeks 13–14 (C58) | — | Shared with the lead projects; nothing StreamSmart-specific. 🆕 *C58: exam in Q2, plan Weeks 13–14.* |
+| 14 | ⏸️ **AB-620** AI Agent Builder Associate | Microsoft | ~$165 — **CONDITIONAL** | S1–S2 | — | **Not by default.** |
+
+> 🆕 **Stage 2 and Stage 3 (CORRECTION 73):** rows 15–33 (19 more) are in the Full-Production scope's take-order table, grouped by stage and numbered on from here.
 
 > 🆕 **Course map (CORRECTION 73).** Every course in the roadmap is mapped to the projects whose skills it builds; a course missing here is used by another project, not dropped. The master order, the project × course matrix, the items deliberately left unmapped and the row-by-row audit of this re-sync are in [`revisions/C73_COURSE_TAKE_ORDER_MAP.md`](../revisions/C73_COURSE_TAKE_ORDER_MAP.md).
 
